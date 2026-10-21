@@ -1,0 +1,11 @@
+server:
+  port: 8082
+  servlet:
+    context-path: /app
+
+spring:
+  datasource:
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5433}/${POSTGRES_DB}
+    driver-class-name: org.postgresql.Driver
