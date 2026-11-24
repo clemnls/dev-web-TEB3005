@@ -1,0 +1,117 @@
+package com.spring.henallux.app.dataAccess.Entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "bike")
+public class BikeEntity {
+    @EmbeddedId
+    private BikeId id = new BikeId();
+
+    @ManyToOne
+    @MapsId("modelRef")
+    @JoinColumn(name = "modelRef", nullable = false)
+    private ModelEntity model;
+
+    @Column(name = "isnew", nullable = false)
+    private boolean isNew;
+
+    @Column(name = "isforchildren", nullable = false)
+    private boolean isForChildren;
+
+    @Column(name = "isinstock", nullable = false)
+    private boolean isInStock;
+
+    @Column(name = "certification", nullable = false, length = 64)
+    private String certification;
+
+    @ManyToOne
+    @JoinColumns({
+            @JoinColumn(name = "pattern", referencedColumnName = "pattern"),
+            @JoinColumn(name = "color", referencedColumnName = "color")})
+    private DecorationEntity decoration;
+
+    @ManyToOne
+    @JoinColumn(name = "orderId")
+    private OrderEntity order;
+
+    public BikeEntity() {}
+
+    public BikeEntity(String ref, ModelEntity model, boolean isNew,
+                      boolean isForChildren, boolean isInStock,
+                      String certification, DecorationEntity decoration,
+                      OrderEntity order) {
+        this.id = new BikeId(ref, model.getRef());
+        this.model = model;
+        this.isNew = isNew;
+        this.isForChildren = isForChildren;
+        this.isInStock = isInStock;
+        this.certification = certification;
+        this.decoration = decoration;
+        this.order = order;
+    }
+
+    public BikeId getId() {
+        return id;
+    }
+
+    public void setId(BikeId id) {
+        this.id = id;
+    }
+    
+    public ModelEntity getModel() {
+        return model;
+    }
+
+    public void setModel(ModelEntity model) {
+        this.model = model;
+    }
+
+    public boolean isNew() {
+        return isNew;
+    }
+
+    public void setNew(boolean isNew) {
+        this.isNew = isNew;
+    }
+
+    public boolean isForChildren() {
+        return isForChildren;
+    }
+
+    public void setForChildren(boolean isForChildren) {
+        this.isForChildren = isForChildren;
+    }
+
+    public boolean isInStock() {
+        return isInStock;
+    }
+
+    public void setInStock(boolean isInStock) {
+        this.isInStock = isInStock;
+    }
+
+    public String getCertification() {
+        return certification;
+    }
+
+    public void setCertification(String certification) {
+        this.certification = certification;
+    }
+
+    public DecorationEntity getDecoration() {
+        return decoration;
+    }
+
+    public void setDecoration(DecorationEntity decoration) {
+        this.decoration = decoration;
+    }
+
+    public OrderEntity getOrder() {
+        return order;
+    }
+
+    public void setOrder(OrderEntity order) {
+        this.order = order;
+    }
+}
