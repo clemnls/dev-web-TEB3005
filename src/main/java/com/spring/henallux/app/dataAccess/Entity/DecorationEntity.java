@@ -1,7 +1,11 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Represents a bike decoration.
+ * Each decoration is identified by a combination of pattern and color.
+ */
 @Entity
 @Table(name = "decoration")
 public class DecorationEntity {

@@ -1,7 +1,12 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Represents the association between a bicycle model and a piece.
+ * Stores the quantity of each piece required for a particular model.
+ * Uses {@code @MapsId} to map both foreign keys to the composite primary key.
+ */
 @Entity
 @Table(name = "modelpiece")
 public class ModelPieceEntity {

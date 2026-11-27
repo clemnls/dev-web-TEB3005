@@ -1,7 +1,13 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Represents a bike available in the e-store.
+ * A bike is identified by a composite key consisting of its reference
+ * and the reference of its model. Using {@code @MapsId}
+ * It can be associated with a decoration and an order.
+ */
 @Entity
 @Table(name = "bike")
 public class BikeEntity {

@@ -1,8 +1,12 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
+/**
+ * Represents a bicycle model available in the store.
+ * Stores the model reference, price, size, weight, and is for children.
+ */
 @Entity
 @Table(name = "model")
 public class ModelEntity {

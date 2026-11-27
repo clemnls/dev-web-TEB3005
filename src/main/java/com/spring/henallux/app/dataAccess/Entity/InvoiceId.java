@@ -1,9 +1,15 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.Objects;
 
+/**
+ * Represents the composite primary key of {@link InvoiceEntity} (refInvoice, refInvoice).
+ * Consists of the client's email address and the invoice reference.
+ * Implements {@code equals()} and {@code hashCode()} to ensure a correct comparison of composite keys.
+ * Required because JPA needs a single object to represent a multi-column key.
+ */
 @Embeddable
 public class InvoiceId implements Serializable {
     @Column(name = "clientEmail", length = 255)
@@ -22,6 +28,11 @@ public class InvoiceId implements Serializable {
     public String getClientEmail() { return clientEmail; }
     public Integer getRefInvoice() { return refInvoice; }
 
+    /**
+     * Checks whether two obj contain the same {@code client email} and {@code invoice reference}.
+     * @param obj the object to compare with
+     * @return true if both IDs contain the same values, false otherwise
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
@@ -30,6 +41,10 @@ public class InvoiceId implements Serializable {
                 && Objects.equals(refInvoice, that.refInvoice);
     }
 
+    /**
+     * Generates a hash code based on the {@code client email} and {@code invoice reference}.
+     * @return the hash code of this composite ID
+     */
     @Override
     public int hashCode() {
         return Objects.hash(clientEmail, refInvoice);

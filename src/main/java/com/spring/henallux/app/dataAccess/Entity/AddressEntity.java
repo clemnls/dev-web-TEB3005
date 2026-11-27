@@ -1,7 +1,11 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Represents a client's postal address.
+ * Each address is associated with a locality.
+ */
 @Entity
 @Table(name = "address")
 public class AddressEntity {

@@ -1,8 +1,12 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
+/**
+ * Represents an individual piece available in the store.
+ * Stores its reference, name, available quantity, and price.
+ */
 @Entity
 @Table(name = "piece")
 public class PieceEntity {

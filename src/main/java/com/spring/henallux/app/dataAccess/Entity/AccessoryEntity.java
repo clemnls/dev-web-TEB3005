@@ -1,8 +1,12 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
+/**
+ * Represents an accessory available for purchase.
+ * Stores its reference, price, type, and brand in the database.
+ */
 @Entity
 @Table(name = "accessory")
 public class AccessoryEntity {

@@ -1,7 +1,11 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Represents a registered client.
+ * Stores the client's personal information, login credentials, contact details, and postal address.
+ */
 @Entity
 @Table(name = "client")
 public class ClientEntity {

@@ -1,9 +1,13 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+/**
+ * Represents an invoice associated with a client and an order.
+ * Stores the invoice date, total amount, payment method, and payment status.
+ */
 @Entity
 @Table(name = "invoice")
 public class InvoiceEntity {

@@ -1,7 +1,11 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Represents a country stored in the database.
+ * The country name is used as its primary key.
+ */
 @Entity
 @Table(name = "country")
 public class CountryEntity {

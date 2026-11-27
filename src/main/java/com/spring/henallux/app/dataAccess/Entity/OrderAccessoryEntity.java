@@ -1,7 +1,12 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Represents the association between an order and an accessory.
+ * Stores the quantity of each accessory included in the order.
+ * Uses {@code @MapsId} to map both foreign keys to the composite primary key.
+ */
 @Entity
 @Table(name = "orderAccessory")
 public class OrderAccessoryEntity {

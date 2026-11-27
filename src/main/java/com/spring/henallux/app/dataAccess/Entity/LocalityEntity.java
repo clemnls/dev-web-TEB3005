@@ -1,7 +1,11 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 
+/**
+ * Represents a locality identified by its postal code and name.
+ * Each locality belongs to a country.
+ */
 @Entity
 @Table(name = "locality")
 public class LocalityEntity {

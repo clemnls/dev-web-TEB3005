@@ -1,9 +1,13 @@
-package com.spring.henallux.app.dataAccess.Entity;
+package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+/**
+ * Represents a client's order.
+ * Stores the creation date, total price, and associated client.
+ */
 @Entity
 @Table(name = "orders")
 public class OrderEntity {
