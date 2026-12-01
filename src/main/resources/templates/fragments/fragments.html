@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header th:fragment="header">
+    <a class="logo" th:href="@{/}">
+        <img th:src="@{/images/logo/logo.svg}" alt="Ecop's">
+    </a>
+    <nav>
+        <a th:href="@{/(lang=${#locale.language})}" th:text="#{nav.home}">Home</a>
+        <a th:href="@{/bike(lang=${#locale.language})}" th:text="#{nav.bike}">Bike</a>
+        <a th:href="@{/gear(lang=${#locale.language})}" th:text="#{nav.gear}">Gear</a>
+        <a th:href="@{/contact(lang=${#locale.language})}" th:text="#{nav.about}">About us</a>
+        <div class="language">
+            <a th:href="@{/(lang='fr')}" th:classappend="${#locale.language == 'fr'} ? 'active' : ''">FR</a>
+            <span>|</span>
+            <a th:href="@{/(lang='en')}" th:classappend="${#locale.language == 'en'} ? 'active' : ''">EN</a>
+        </div>
+    </nav>
+</header>
+
+
+<a th:fragment="filterBarBike" class="btn" th:href="@{/bike(lang=${#locale.language})}" th:text="#{home.btn.shop}">Shop
+    Now</a>
+
+<div th:fragment="filterBarBike" class="filter-bar">
+    <p th:text="#{filter.title}">Filter by</p>
+    <select name="type" aria-label="Type">
+        <option value="" th:text="#{filter.type}">Type</option>
+    </select>
+    <select name="price" aria-label="Price">
+        <option value="" th:text="#{filter.price}">Price</option>
+    </select>
+    <input type="search" name="search" th:placeholder="#{filter.search}" placeholder="Search">
+</div>
+
+<div th:fragment="filterBarGear" class="filter-bar">
+    <p th:text="#{filter.title}">Filter by</p>
+    <select name="type" aria-label="Type">
+        <option value="" th:text="#{filter.type}">Type</option>
+    </select>
+    <select name="price" aria-label="Price">
+        <option value="" th:text="#{filter.price}">Price</option>
+    </select>
+    <select name="size" aria-label="Size">
+        <option value="" th:text="#{filter.size}">Size</option>
+    </select>
+    <select name="color" aria-label="Color">
+        <option value="" th:text="#{filter.color}">Color</option>
+    </select>
+    <input type="search" name="search" th:placeholder="#{filter.search}" placeholder="Search">
+</div>
+
+<div th:fragment="footer">
+    <section class="banner foot"
+             th:style="|background-image:url('@{/images/home/solo-cyclist-forest.jpg}')|">
+        <div class="container">
+            <h2 th:text="#{home.end.title}">Ready to ride?</h2>
+            <p th:text="#{home.end.text}">…</p>
+            <div th:replace="~{fragments/fragments :: btn-shop}"></div>
+        </div>
+    </section>
+    <footer>
+        <nav>
+            <a th:href="@{/privacy}" th:text="#{footer.privacy}">Privacy Policy</a>
+            <a th:href="@{/terms}" th:text="#{footer.terms}">Terms &amp; Conditions</a>
+            <a th:href="@{/legal}" th:text="#{footer.legal}">Legal Notice</a>
+        </nav>
+        <p>&copy; 2026 - Ecop's</p>
+    </footer>
+</div>
+
+
+<a th:fragment="btn-shop" class="shopBtn" th:href="@{/bike(lang=${#locale.language})}" th:text="#{home.btn.shop}">Shop Now</a>
+
+</body>
+</html>
+ 

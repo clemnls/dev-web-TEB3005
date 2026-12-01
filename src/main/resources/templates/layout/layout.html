@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}">Ecop's.</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/layout.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/style.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/css/.me.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/fragments :: header}"></div>
+
+    <section layout:fragment="main-content"></section>
+
+    <footer th:replace="~{fragments/fragments :: footer}"></footer>
+</body>
+</html>
