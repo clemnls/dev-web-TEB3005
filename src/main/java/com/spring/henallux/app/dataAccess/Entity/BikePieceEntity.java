@@ -8,14 +8,14 @@ import jakarta.persistence.*;
  * Uses {@code @MapsId} to map the piece reference to the composite primary key.
  */
 @Entity
-@Table(name = "bikePiece")
+@Table(name = "bikepiece")
 public class BikePieceEntity {
     @EmbeddedId
     private BikePieceId id = new BikePieceId();
 
     @ManyToOne
     @MapsId("pieceRef")
-    @JoinColumn(name = "pieceRef", nullable = false)
+    @JoinColumn(name = "pieceref", nullable = false)
     private PieceEntity piece;
 
     @Column(name = "quantity", nullable = false)

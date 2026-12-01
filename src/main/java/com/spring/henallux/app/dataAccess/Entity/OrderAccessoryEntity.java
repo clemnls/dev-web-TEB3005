@@ -8,19 +8,19 @@ import jakarta.persistence.*;
  * Uses {@code @MapsId} to map both foreign keys to the composite primary key.
  */
 @Entity
-@Table(name = "orderAccessory")
+@Table(name = "orderaccessory")
 public class OrderAccessoryEntity {
     @EmbeddedId
     private OrderAccessoryId id = new OrderAccessoryId();
 
     @ManyToOne
     @MapsId("orderId")
-    @JoinColumn(name = "orderId", nullable = false)
+    @JoinColumn(name = "orderid", nullable = false)
     private OrderEntity order;
 
     @ManyToOne
     @MapsId("accessoryRef")
-    @JoinColumn(name = "accessoryRef", nullable = false)
+    @JoinColumn(name = "accessoryref", nullable = false)
     private AccessoryEntity accessory;
 
     @Column(name = "quantity", nullable = false)

@@ -16,23 +16,23 @@ public class InvoiceEntity {
 
     @ManyToOne
     @MapsId("clientEmail")
-    @JoinColumn(name = "clientEmail", nullable = false)
+    @JoinColumn(name = "clientemail", nullable = false)
     private ClientEntity client;
 
     @ManyToOne
-    @JoinColumn(name = "orderId", nullable = false)
+    @JoinColumn(name = "orderid", nullable = false)
     private OrderEntity order;
 
-    @Column(name = "invoiceDate", nullable = false)
+    @Column(name = "invoicedate", nullable = false)
     private LocalDate invoiceDate;
 
     @Column(name = "amount", nullable = false, precision = 10, scale = 2)
     private BigDecimal amount;
 
-    @Column(name = "paymentMethod", nullable = false, length = 32)
+    @Column(name = "paymentmethod", nullable = false, length = 32)
     private String paymentMethod;
 
-    @Column(name = "isPaid", nullable = false)
+    @Column(name = "ispaid", nullable = false)
     private boolean isPaid;
 
     public InvoiceEntity() {

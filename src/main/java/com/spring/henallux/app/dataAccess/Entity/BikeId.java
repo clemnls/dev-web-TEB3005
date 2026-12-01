@@ -14,7 +14,7 @@ public class BikeId implements Serializable {
     @Column(name = "ref", length = 32)
     private String ref;
 
-    @Column(name = "modelRef", length = 32)
+    @Column(name = "modelref", length = 32)
     private String modelRef;
 
     public BikeId() {}

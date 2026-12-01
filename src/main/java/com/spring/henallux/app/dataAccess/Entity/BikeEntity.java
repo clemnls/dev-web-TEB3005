@@ -16,7 +16,7 @@ public class BikeEntity {
 
     @ManyToOne
     @MapsId("modelRef")
-    @JoinColumn(name = "modelRef", nullable = false)
+    @JoinColumn(name = "modelref", referencedColumnName = "ref", nullable = false)
     private ModelEntity model;
 
     @Column(name = "isnew", nullable = false)
@@ -38,7 +38,7 @@ public class BikeEntity {
     private DecorationEntity decoration;
 
     @ManyToOne
-    @JoinColumn(name = "orderId")
+    @JoinColumn(name = "orderid")
     private OrderEntity order;
 
     public BikeEntity() {}

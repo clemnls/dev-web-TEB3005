@@ -12,10 +12,10 @@ import java.util.Objects;
  */
 @Embeddable
 public class InvoiceId implements Serializable {
-    @Column(name = "clientEmail", length = 255)
+    @Column(name = "clientemail", length = 255)
     private String clientEmail;
 
-    @Column(name = "refInvoice")
+    @Column(name = "refinvoice")
     private Integer refInvoice;
 
     public InvoiceId() {}

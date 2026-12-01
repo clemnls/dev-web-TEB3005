@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 
 /**
  * Represents a bicycle model available in the store.
- * Stores the model reference, price, size, weight, and is for children.
+ * Stores the model reference, name, brand, type, price, size, weight, and is for children.
  */
 @Entity
 @Table(name = "model")
@@ -14,7 +14,16 @@ public class ModelEntity {
     @Column(name = "ref", length = 32)
     private String ref;
 
-    @Column(name = "isForChildren", nullable = false)
+    @Column(name = "name", length = 128)
+    private String name;
+
+    @Column(name = "brand", length = 64)
+    private String brand;
+
+    @Column(name = "type", length = 64)
+    private String type;
+
+    @Column(name = "isforchildren", nullable = false)
     private boolean isForChildren;
 
     @Column(name = "price", nullable = false, precision = 7, scale = 2)
@@ -28,9 +37,13 @@ public class ModelEntity {
 
     public ModelEntity() {}
 
-    public ModelEntity(String ref, boolean isForChildren,
-                       BigDecimal price, Integer size, BigDecimal weight) {
+    public ModelEntity(String ref, String name, String brand, String type,
+                       boolean isForChildren, BigDecimal price,
+                       Integer size, BigDecimal weight) {
         this.ref = ref;
+        this.name = name;
+        this.brand = brand;
+        this.type = type;
         this.isForChildren = isForChildren;
         this.price = price;
         this.size = size;
@@ -43,6 +56,30 @@ public class ModelEntity {
 
     public void setRef(String ref) {
         this.ref = ref;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
     }
 
     public boolean isForChildren() {

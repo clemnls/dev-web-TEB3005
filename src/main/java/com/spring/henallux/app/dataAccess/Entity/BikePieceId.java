@@ -11,13 +11,13 @@ import java.util.Objects;
  */
 @Embeddable
 public class BikePieceId implements Serializable {
-    @Column(name = "bikeRef", length = 32)
+    @Column(name = "bikeref", length = 32)
     private String bikeRef;
 
-    @Column(name = "modelRef", length = 32)
+    @Column(name = "modelref", length = 32)
     private String modelRef;
 
-    @Column(name = "pieceRef", length = 32)
+    @Column(name = "pieceref", length = 32)
     private String pieceRef;
 
     public BikePieceId() {}

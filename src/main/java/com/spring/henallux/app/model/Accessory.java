@@ -10,12 +10,14 @@ import java.util.Objects;
  */
 public class Accessory implements Product {
     private String ref;
+    private String name;
     private BigDecimal price;
     private String type;
     private String brand;
 
-    public Accessory(String ref, BigDecimal price, String type, String brand) throws Exception {
+    public Accessory(String ref, String name, BigDecimal price, String type, String brand) throws Exception {
         setRef(ref);
+        setName(name);
         setPrice(price);
         setType(type);
         setBrand(brand);
@@ -30,6 +32,17 @@ public class Accessory implements Product {
             throw new Exception("invalid ref");
         }
         this.ref = ref;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) throws Exception {
+        if (name == null || name.trim().isEmpty()) {
+            throw new Exception("invalid name");
+        }
+        this.name = name;
     }
 
     public BigDecimal getPrice() {

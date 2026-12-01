@@ -12,10 +12,10 @@ import java.util.Objects;
  */
 @Embeddable
 public class ModelPieceId implements Serializable {
-    @Column(name = "modelRef", length = 32)
+    @Column(name = "modelref", length = 32)
     private String modelRef;
 
-    @Column(name = "pieceRef", length = 32)
+    @Column(name = "pieceref", length = 32)
     private String pieceRef;
 
     public ModelPieceId() {}

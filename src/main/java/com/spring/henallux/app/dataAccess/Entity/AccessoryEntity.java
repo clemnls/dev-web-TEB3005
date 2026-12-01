@@ -14,6 +14,9 @@ public class AccessoryEntity {
     @Column(name = "ref", length = 32)
     private String ref;
 
+    @Column(name = "name", length = 128)
+    private String name;
+
     @Column(name = "price", nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
@@ -25,8 +28,9 @@ public class AccessoryEntity {
 
     public AccessoryEntity() {}
 
-    public AccessoryEntity(String ref, BigDecimal price, String type, String brand) {
+    public AccessoryEntity(String ref, String name, BigDecimal price, String type, String brand) {
         this.ref = ref;
+        this.name = name;
         this.price = price;
         this.type = type;
         this.brand = brand;
@@ -38,6 +42,14 @@ public class AccessoryEntity {
 
     public void setRef(String ref) {
         this.ref = ref;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public BigDecimal getPrice() {

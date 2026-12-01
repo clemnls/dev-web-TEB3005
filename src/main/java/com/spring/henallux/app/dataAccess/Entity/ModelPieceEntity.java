@@ -15,12 +15,12 @@ public class ModelPieceEntity {
 
     @ManyToOne
     @MapsId("modelRef")
-    @JoinColumn(name = "modelRef", nullable = false)
+    @JoinColumn(name = "modelref", nullable = false)
     private ModelEntity model;
 
     @ManyToOne
     @MapsId("pieceRef")
-    @JoinColumn(name = "pieceRef", nullable = false)
+    @JoinColumn(name = "pieceref", nullable = false)
     private PieceEntity piece;
 
     @Column(name = "quantity", nullable = false)

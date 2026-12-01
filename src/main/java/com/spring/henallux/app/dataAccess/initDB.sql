@@ -56,10 +56,13 @@ CREATE TABLE Decoration
 CREATE TABLE Model
 (
     ref           VARCHAR(32) PRIMARY KEY,
+    name          VARCHAR(128)  NOT NULL,
+    brand         VARCHAR(64)   NOT NULL,
+    type          VARCHAR(64)   NOT NULL,
     isForChildren BOOLEAN       NOT NULL,
-    price  DECIMAL(7, 2) NOT NULL CHECK (price >= 0),
-    size   INTEGER       NOT NULL CHECK (size > 0),
-    weight DECIMAL(5, 2) NOT NULL CHECK (weight > 0)
+    price         DECIMAL(7, 2) NOT NULL CHECK (price >= 0),
+    size          INTEGER       NOT NULL CHECK (size > 0),
+    weight        DECIMAL(5, 2) NOT NULL CHECK (weight > 0)
 );
 
 CREATE TABLE Piece
@@ -101,6 +104,7 @@ CREATE TABLE Invoice
 CREATE TABLE Accessory
 (
     ref   VARCHAR(32)    NOT NULL PRIMARY KEY,
+    name  VARCHAR(128)   NOT NULL,
     price DECIMAL(10, 2) NOT NULL CHECK (price >= 0),
     type  VARCHAR(64)    NOT NULL,
     brand VARCHAR(64)    NOT NULL

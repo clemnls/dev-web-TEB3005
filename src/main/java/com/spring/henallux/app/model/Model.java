@@ -12,15 +12,22 @@ import java.util.Objects;
  */
 public class Model {
     private String ref;
+    private String name;
+    private String brand;
+    private String type;
     private boolean isForChildren;
     private BigDecimal price;
     private Integer size;
     private BigDecimal weight;
     private List<PieceQuantity> pieces;
 
-    public Model(String ref, boolean isForChildren,
-                 BigDecimal price, Integer size, BigDecimal weight) throws Exception {
+    public Model(String ref, String name, String brand, String type,
+                 boolean isForChildren, BigDecimal price,
+                 Integer size, BigDecimal weight) throws Exception {
         setRef(ref);
+        setName(name);
+        setBrand(brand);
+        setType(type);
         setForChildren(isForChildren);
         setPrice(price);
         setSize(size);
@@ -37,6 +44,39 @@ public class Model {
             throw new Exception("invalid ref");
         }
         this.ref = ref;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) throws Exception {
+        if (name == null || name.trim().isEmpty()) {
+            throw new Exception("invalid name");
+        }
+        this.name = name;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public void setBrand(String brand) throws Exception {
+        if (brand == null || brand.trim().isEmpty()) {
+            throw new Exception("invalid brand");
+        }
+        this.brand = brand;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public void setType(String type) throws Exception {
+        if (type == null || type.trim().isEmpty()) {
+            throw new Exception("invalid type");
+        }
+        this.type = type;
     }
 
     public boolean isForChildren() {
@@ -92,6 +132,9 @@ public class Model {
     public String toString() {
         return "Model{" +
                 "ref=" + ref +
+                ", name=" + name +
+                ", brand=" + brand +
+                ", type=" + type +
                 ", isForChildren=" + isForChildren +
                 ", price=" + price +
                 ", size=" + size +

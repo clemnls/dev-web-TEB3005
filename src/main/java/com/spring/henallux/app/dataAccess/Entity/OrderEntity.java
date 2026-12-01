@@ -15,14 +15,14 @@ public class OrderEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "createdAt", nullable = false)
+    @Column(name = "createdat", nullable = false)
     private LocalDate createdAt;
 
-    @Column(name = "totalPrice", nullable = false, precision = 10, scale = 2)
+    @Column(name = "totalprice", nullable = false, precision = 10, scale = 2)
     private BigDecimal totalPrice;
 
     @ManyToOne
-    @JoinColumn(name = "clientEmail", nullable = false)
+    @JoinColumn(name = "clientemail", nullable = false)
     private ClientEntity client;
 
     public OrderEntity() {
