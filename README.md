@@ -2,12 +2,15 @@
 
 ### Configuration
 
-Création du fichier .env à la racine du projet *ex* :
+Création du fichier `.env` à la racine du projet *ex* :
 
-`POSTGRES_DB=postgress`
-`POSTGRES_USER=myuser`
-`POSTGRES_PASSWORD=secret`
-`POSTGRES_PORT=5433`
+```dotenv
+POSTGRES_DB=postgress
+POSTGRES_USER=myuser
+POSTGRES_PASSWORD=secret
+POSTGRES_PORT=5433
+PWD_CERTIFICAT=mypassword
+```
 
 ### Démarrage
 
@@ -17,7 +20,7 @@ Démarrer PostgreSQL :
 Démarrer le serveur web :
 Run `MainApp`
 
-L'application est accessible à l'adresse suivante : [localhost:8082/app](http://localhost:8082/app)
+L'application est accessible à l'adresse suivante : [https://localhost:8443/?lang=en](https://localhost:8443/?lang=en)
 
 ### Gradle
 
