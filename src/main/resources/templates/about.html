@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <title th:text="#{nav.about}">About Us</title>
+    <link rel="stylesheet" th:href="@{/css/about.css}">
+</head>
+<body>
+<main layout:fragment="main-content">
+
+    <section class="banner hero"
+             th:style="|background-image:url('@{/images/about/goup-cyclists-road.jpg}')|">
+        <div class="container">
+            <p th:text="#{about.hero.subtitle}">Go further and get healthy with</p>
+            <img th:src="@{/images/logo/logo-bk.svg}" alt="Ecop's">
+        </div>
+    </section>
+
+    <section class="about section-container">
+        <div class="about-introduction">
+            <h2 th:text="#{about.heading}">About Us</h2>
+            <p th:text="#{about.description}">…</p>
+        </div>
+
+        <div class="about-gallery">
+            <div class="gallery-main">
+                <img th:src="@{/images/about/workshop.jpg}" alt="">
+            </div>
+            <div class="gallery-secondary">
+                <img th:src="@{/images/about/workshop2.jpg}" alt="">
+            </div>
+        </div>
+
+        <div class="about-details">
+            <p th:text="#{about.environment}">…</p>
+            <p th:text="#{about.education}">…</p>
+        </div>
+    </section>
+
+    <section class="advantages section-container">
+        <h2 th:text="#{about.advantages.title}">Advantages of shopping our products</h2>
+
+        <div class="advantages-list">
+            <article class="advantage-card">
+                <div class="advantage-heading">
+                    <span class="advantage-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+                    </span>
+                    <h3 th:text="#{about.advantages.quality.title}">Quality Guaranteed</h3>
+                </div>
+                <p th:text="#{about.advantages.quality.description}">…</p>
+            </article>
+
+            <article class="advantage-card">
+                <div class="advantage-heading">
+                    <span class="advantage-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></svg>
+                    </span>
+                    <h3 th:text="#{about.advantages.shipping.title}">Free Shipping</h3>
+                </div>
+                <p th:text="#{about.advantages.shipping.description}">…</p>
+            </article>
+
+            <article class="advantage-card">
+                <div class="advantage-heading">
+                    <span class="advantage-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M16.5 9.5A5 5 0 0 0 7.6 10.5M7.5 14.5a5 5 0 0 0 8.9 1"/><path d="M7 7.5v3h3M17 16.5v-3h-3"/></svg>
+                    </span>
+                    <h3 th:text="#{about.advantages.sustainability.title}">Sustainability</h3>
+                </div>
+                <p th:text="#{about.advantages.sustainability.description}">…</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="reviews section-container">
+        <h2 th:text="#{about.reviews.title}">What customer say about us</h2>
+
+        <div class="reviews-content"
+             th:style="|background-image:url('@{/images/other/comment-background.png}')|">
+
+            <button class="review-button previous" type="button" aria-label="Previous review">&#8592;</button>
+
+            <article class="review-card">
+                <blockquote th:text="#{about.reviews.quote}">…</blockquote>
+
+                <div class="review-author">
+                    <div class="author-image">
+                        <img th:src="@{/images/other/user1.jpg}" alt="">
+                    </div>
+                    <div class="author-information">
+                        <h3 th:text="#{about.reviews.author}">Allan Simorangkir</h3>
+                        <p th:text="#{about.reviews.role}">Cyclist</p>
+                    </div>
+                </div>
+            </article>
+
+            <button class="review-button next" type="button" aria-label="Next review">&#8594;</button>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

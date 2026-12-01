@@ -10,11 +10,11 @@
         <a th:href="@{/(lang=${#locale.language})}" th:text="#{nav.home}">Home</a>
         <a th:href="@{/bike(lang=${#locale.language})}" th:text="#{nav.bike}">Bike</a>
         <a th:href="@{/gear(lang=${#locale.language})}" th:text="#{nav.gear}">Gear</a>
-        <a th:href="@{/contact(lang=${#locale.language})}" th:text="#{nav.about}">About us</a>
+        <a th:href="@{/about(lang=${#locale.language})}" th:text="#{nav.about}">About us</a>
         <div class="language">
-            <a th:href="@{/(lang='fr')}" th:classappend="${#locale.language == 'fr'} ? 'active' : ''">FR</a>
+            <a th:href="@{''(lang='fr')}" th:classappend="${#locale.language == 'fr'} ? 'active' : ''">FR</a>
             <span>|</span>
-            <a th:href="@{/(lang='en')}" th:classappend="${#locale.language == 'en'} ? 'active' : ''">EN</a>
+            <a th:href="@{''(lang='en')}" th:classappend="${#locale.language == 'en'} ? 'active' : ''">EN</a>
         </div>
     </nav>
 </header>
