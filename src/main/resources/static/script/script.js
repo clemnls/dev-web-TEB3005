@@ -1,0 +1,59 @@
+document.querySelectorAll('.carousel').forEach(carousel => {
+
+    const view = carousel.querySelector('.cards-view');
+    const line = carousel.querySelector('.cards');
+    const previousButton = carousel.querySelector('.previous');
+    const nextButton = carousel.querySelector('.next');
+
+    let currentPosition = 0;
+
+    function updateCarousel() {
+
+        const cards = line.children;
+
+        if (cards.length === 0) {
+            previousButton.disabled = true;
+            nextButton.disabled = true;
+            return;
+        }
+
+        const gap = parseFloat(getComputedStyle(line).columnGap) || 0;
+
+        const cardWidth = cards[0].offsetWidth;
+        const step = cardWidth + gap;
+
+        const visibleCards = Math.max(
+            1,
+            Math.round((view.clientWidth + gap) / step)
+        );
+
+        const maxPosition = Math.max(0, cards.length - visibleCards);
+
+        currentPosition = Math.min(
+            Math.max(currentPosition, 0),
+            maxPosition
+        );
+
+        line.style.transform =
+            `translateX(${-currentPosition * step}px)`;
+
+        previousButton.disabled = currentPosition === 0;
+        nextButton.disabled = currentPosition >= maxPosition;
+    }
+
+    carousel.addEventListener('click', event => {
+
+        const button = event.target.closest('[data-dir]');
+
+        if (!button) return;
+
+        currentPosition += Number(button.dataset.dir);
+
+        updateCarousel();
+    });
+
+    window.addEventListener('resize', updateCarousel);
+
+    updateCarousel();
+
+});

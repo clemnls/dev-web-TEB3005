@@ -1,12 +1,93 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout/layout}">
 <head>
-  <meta charset="UTF-8">
-  <title>Welcome</title>
+    <title th:text="#{nav.home}">Home</title>
 </head>
 <body>
+<main layout:fragment="main-content">
 
+    <section class="banner hero"
+             th:style="|background-image:url('@{/images/home/hero-cyclist-city.jpg}')|">
+        <div class="container">
+            <div class="hero-text">
+                <p th:text="#{home.hero.sub}">Zero Emissions</p>
+                <h1 th:text="#{home.hero.title}">Pedaling means making a real contribution to cleaner air.</h1>
+                <div th:replace="~{fragments/fragments :: btn-shop}"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container reflect">
+        <img th:src="@{/images/home/group-cyclists-road.jpg}" alt="">
+        <div>
+            <h2 th:text="#{home.reflect.title}">Reflect on yourself by cycling in all directions.</h2>
+            <p th:text="#{home.reflect.text}">…</p>
+        </div>
+    </section>
+
+    <section class="container why">
+        <h2 th:text="#{home.why.title}">Why should we cycle as early as possible?</h2>
+        <img th:src="@{/images/home/group-cyclists-forest.jpg}" alt="">
+        <div class="why-cols">
+            <h3 th:text="#{home.why.intro}">…</h3>
+            <ul>
+                <li th:text="#{home.why.t1}">…</li>
+                <li th:text="#{home.why.t2}">…</li>
+                <li th:text="#{home.why.t3}">…</li>
+                <li th:text="#{home.why.t4}">…</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="band band-soft">
+        <div class="container carousel">
+            <div class="section-head">
+                <h2 th:text="#{home.arrivals.title}">New Arrivals</h2>
+                <div class="arrows">
+                    <button class="arrow previous" data-dir="-1" type="button">&#8592;</button>
+                    <button class="arrow dark next" data-dir="1" type="button">&#8594;</button>
+                </div>
+            </div>
+            <div class="cards-view">
+                <div class="cards">
+                    <article class="card" th:each="bike : ${bikes}">
+                        <img th:src="@{'/images/bikes/' + ${bike.ref} + '.jpg'}"
+                             th:alt="${bike.modelRef.name}">
+                        <p class="cat" th:text="${bike.modelRef.type + ' - ' + bike.modelRef.brand}"></p>
+                        <h3 th:text="${bike.modelRef.name}"></h3>
+                        <p class="price" th:text="${bike.price + ' €'}"></p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="band band-olive">
+        <div class="container carousel">
+            <div class="section-head">
+                <h2 th:text="#{home.accessory.title}">Have a bike but don't have enough parts? No worries!</h2>
+                <div class="arrows">
+                    <button class="arrow previous" data-dir="-1" type="button">&#8592;</button>
+                    <button class="arrow dark next" data-dir="1" type="button">&#8594;</button>
+                </div>
+            </div>
+            <div class="cards-view">
+                <div class="cards">
+                    <article class="card" th:each="accessory : ${accessories}">
+                        <img th:src="@{'/images/accessory/' + ${accessory.ref} + '.jpg'}"
+                             th:alt="${accessory.name}">
+                        <h3 th:text="${accessory.brand} + ' - ' + ${accessory.name}"></h3>
+                        <p class="price" th:text="${accessory.price + ' €'}"></p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script th:src="@{/script/script.js}"></script>
+</main>
 </body>
 </html>
