@@ -1,3 +1,4 @@
+
 package com.spring.henallux.app.model;
 
 import java.math.BigDecimal;
@@ -23,7 +24,7 @@ public class Model {
 
     public Model(String ref, String name, String brand, String type,
                  boolean isForChildren, BigDecimal price,
-                 Integer size, BigDecimal weight) throws Exception {
+                 Integer size, BigDecimal weight) {
         setRef(ref);
         setName(name);
         setBrand(brand);
@@ -39,9 +40,9 @@ public class Model {
         return ref;
     }
 
-    public void setRef(String ref) throws Exception {
+    public void setRef(String ref) {
         if (ref == null || ref.trim().isEmpty()) {
-            throw new Exception("invalid ref");
+            throw new IllegalArgumentException("invalid ref");
         }
         this.ref = ref;
     }
@@ -50,9 +51,9 @@ public class Model {
         return name;
     }
 
-    public void setName(String name) throws Exception {
+    public void setName(String name) {
         if (name == null || name.trim().isEmpty()) {
-            throw new Exception("invalid name");
+            throw new IllegalArgumentException("invalid name");
         }
         this.name = name;
     }
@@ -61,9 +62,9 @@ public class Model {
         return brand;
     }
 
-    public void setBrand(String brand) throws Exception {
+    public void setBrand(String brand) {
         if (brand == null || brand.trim().isEmpty()) {
-            throw new Exception("invalid brand");
+            throw new IllegalArgumentException("invalid brand");
         }
         this.brand = brand;
     }
@@ -72,9 +73,9 @@ public class Model {
         return type;
     }
 
-    public void setType(String type) throws Exception {
+    public void setType(String type) {
         if (type == null || type.trim().isEmpty()) {
-            throw new Exception("invalid type");
+            throw new IllegalArgumentException("invalid type");
         }
         this.type = type;
     }
@@ -91,9 +92,9 @@ public class Model {
         return price;
     }
 
-    public void setPrice(BigDecimal price) throws Exception {
+    public void setPrice(BigDecimal price) {
         if (price == null || price.compareTo(BigDecimal.ZERO) < 0) {
-            throw new Exception("invalid price");
+            throw new IllegalArgumentException("invalid price");
         }
         this.price = price;
     }
@@ -102,9 +103,9 @@ public class Model {
         return size;
     }
 
-    public void setSize(Integer size) throws Exception {
+    public void setSize(Integer size) {
         if (size == null || size <= 0) {
-            throw new Exception("invalid size");
+            throw new IllegalArgumentException("invalid size");
         }
         this.size = size;
     }
@@ -113,9 +114,9 @@ public class Model {
         return weight;
     }
 
-    public void setWeight(BigDecimal weight) throws Exception {
-        if (weight == null || weight.compareTo(BigDecimal.ZERO) < 0) {
-            throw new Exception("invalid weight");
+    public void setWeight(BigDecimal weight) {
+        if (weight == null || weight.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("invalid weight");
         }
         this.weight = weight;
     }

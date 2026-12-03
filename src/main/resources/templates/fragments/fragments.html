@@ -35,21 +35,48 @@
 </div>
 
 <div th:fragment="filterBarGear" class="filter-bar">
+<form th:fragment="filterBarBike" class="filter-bar" th:action="@{/catalog/search}" method="get">
+
     <p th:text="#{filter.title}">Filter by</p>
-    <select name="type" aria-label="Type">
+
+    <select name="type" onchange="this.form.submit()">
         <option value="" th:text="#{filter.type}">Type</option>
+        <option th:each="type : ${types}"
+                th:value="${type}"
+                th:text="${type}"
+                th:selected="${type == selectedType}">Road
+        </option>
     </select>
-    <select name="price" aria-label="Price">
+
+    <select name="maxPrice" onchange="this.form.submit()">
         <option value="" th:text="#{filter.price}">Price</option>
+        <option value="200" th:selected="${selectedPrice == 200}">&lt; 200 €</option>
+        <option value="500" th:selected="${selectedPrice == 500}">&lt; 500 €</option>
+        <option value="1000" th:selected="${selectedPrice == 1000}">&lt; 1000 €</option>
+        <option value="1500" th:selected="${selectedPrice == 1500}">&lt; 1500 €</option>
+        <option value="2000" th:selected="${selectedPrice == 2000}">&lt; 2000 €</option>
     </select>
-    <select name="size" aria-label="Size">
+
+    <select name="size" aria-label="Size" onchange="this.form.submit()">
         <option value="" th:text="#{filter.size}">Size</option>
+        <option th:each="size : ${sizes}"
+                th:value="${size}"
+                th:text="${size}"
+                th:selected="${size == selectedSize}">
+        </option>
     </select>
-    <select name="color" aria-label="Color">
+
+    <select name="color" aria-label="Color" onchange="this.form.submit()">
         <option value="" th:text="#{filter.color}">Color</option>
+        <option th:each="color : ${colors}"
+                th:value="${color}"
+                th:text="${color}"
+                th:selected="${color == selectedColor}">Black
+        </option>
     </select>
-    <input type="search" name="search" th:placeholder="#{filter.search}" placeholder="Search">
-</div>
+
+    <input type="search" name="search" th:value="${search}" th:placeholder="#{filter.search}" placeholder="Search">
+</form>
 
 <div th:fragment="footer">
     <section class="banner foot"
@@ -72,6 +99,8 @@
 
 
 <a th:fragment="btn-shop" class="shopBtn" th:href="@{/bike(lang=${#locale.language})}" th:text="#{home.btn.shop}">Shop Now</a>
+<a th:fragment="btn-shop" class="shopBtn" th:href="@{/catalog(lang=${#locale.language})}" th:text="#{home.btn.shop}">Shop
+    Now</a>
 
 </body>
 </html>

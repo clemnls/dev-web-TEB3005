@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <title th:text="#{nav.bike}">Bike</title>
+    <link rel="stylesheet" th:href="@{/css/catalog.css}">
+</head>
+<body>
+<main layout:fragment="main-content">
+
+    <div th:replace="~{fragments/fragments :: filterBarBike}"></div>
+
+    <div class="container catalog">
+
+        <div class="category-header">
+            <h2 th:if="${selectedType != ''}"
+                th:text="#{|catalog.category.${selectedType}|}">Road</h2>
+
+            <h2 th:if="${selectedType == ''}" th:text="#{filter.results}">Résultats</h2>
+            <a class="view-more" th:href="@{/catalog}" th:text="#{catalog.back}">Retour</a>
+        </div>
+
+        <p class="category-desc" th:if="${selectedType != ''}"
+           th:text="#{|catalog.category.${selectedType}.description|}">Description</p>
+
+        <p th:if="${#lists.isEmpty(models)}" th:text="#{filter.noResult}">Aucun vélo trouvé.</p>
+
+        <div class="catalog-grid">
+            <a th:each="model : ${models}"
+               th:href="@{/models/{ref}(ref=${model.ref})}"
+               class="catalog-card">
+                <img th:src="@{'/images/content/models/' + ${model.ref} + '.png'}" th:alt="${model.name}">
+                <p class="brand" th:text="${model.brand}">Polygon</p>
+                <h3 th:text="${model.name}">Strattos S7D</h3>
+                <span class="price" th:text="${model.price} + ' €'">1450 €</span>
+            </a>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

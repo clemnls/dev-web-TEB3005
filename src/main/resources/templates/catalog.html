@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <title th:text="#{nav.bike}">Vélo</title>
+    <link rel="stylesheet" th:href="@{/css/catalog.css}">
+</head>
+<body>
+<main layout:fragment="main-content">
+    <div th:replace="~{fragments/fragments :: filterBarBike}"></div>
+
+
+    <div class="container catalog">
+
+        <section th:each="entry : ${catalog}" class="category">
+
+            <div class="category-header">
+                <h2 th:text="#{|catalog.category.${entry.key}|}">Road</h2>
+                <a class="view-more"
+                   th:href="@{/catalog/{type}(type=${entry.key})}"
+                   th:text="#{catalog.viewMore}">View more</a>
+            </div>
+
+            <p class="category-desc"
+               th:text="#{|catalog.category.${entry.key}.description|}">Description</p>
+
+            <div class="catalog-grid">
+                <a th:each="model : ${entry.value}"
+                   th:href="@{/models/{ref}(ref=${model.ref})}"
+                   class="catalog-card">
+                    <img th:src="@{'/images/content/models/' + ${model.ref} + '.png'}" th:alt="${model.name}">
+                    <p class="brand" th:text="${model.brand}">Polygon</p>
+                    <h3 th:text="${model.name}">Strattos S7D</h3>
+                    <span class="price" th:text="${model.price} + ' €'">1450 €</span>
+                </a>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>
