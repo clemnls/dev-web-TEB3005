@@ -4,11 +4,11 @@
 
 <header th:fragment="header">
     <a class="logo" th:href="@{/}">
-        <img th:src="@{/images/logo/logo.svg}" alt="Ecop's">
+        <img th:src="@{/images/website/logo/logo.svg}" alt="Ecop's">
     </a>
     <nav>
         <a th:href="@{/(lang=${#locale.language})}" th:text="#{nav.home}">Home</a>
-        <a th:href="@{/bike(lang=${#locale.language})}" th:text="#{nav.bike}">Bike</a>
+        <a th:href="@{/catalog(lang=${#locale.language})}" th:text="#{nav.bike}">Bike</a>
         <a th:href="@{/gear(lang=${#locale.language})}" th:text="#{nav.gear}">Gear</a>
         <a th:href="@{/about(lang=${#locale.language})}" th:text="#{nav.about}">About us</a>
         <div class="language">
@@ -38,8 +38,6 @@
         <option value="500"  th:selected="${selectedPrice == 500}">&lt; 500 €</option>
         <option value="1000" th:selected="${selectedPrice == 1000}">&lt; 1000 €</option>
     </select>
-    <input type="search" name="search" th:placeholder="#{filter.search}" placeholder="Search">
-</div>
 
     <input type="search" name="search" th:value="${search}"
            th:placeholder="#{filter.search}" placeholder="Search">
@@ -90,7 +88,7 @@
 
 <div th:fragment="footer">
     <section class="banner foot"
-             th:style="|background-image:url('@{/images/home/solo-cyclist-forest.jpg}')|">
+             th:style="|background-image:url('@{/images/website/home/solo-cyclist-forest.jpg}')|">
         <div class="container">
             <h2 th:text="#{home.end.title}">Ready to ride?</h2>
             <p th:text="#{home.end.text}">…</p>
