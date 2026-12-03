@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <title th:text="#{nav.gear}">Gear</title>
+    <link rel="stylesheet" th:href="@{/css/catalog.css}">
+</head>
+<body>
+<main layout:fragment="main-content">
+
+    <div th:replace="~{fragments/fragments :: filterBarGear}"></div>
+
+    <div class="container catalog">
+
+        <div class="category-header">
+            <h2 th:if="${selectedType != ''}"
+                th:text="#{|gear.category.${selectedType}|}">Clothes</h2>
+
+            <h2 th:if="${selectedType == ''}" th:text="#{filter.results}">Results</h2>
+
+            <a class="view-more" th:href="@{/gear}" th:text="#{gear.back}">Back to gear</a>
+        </div>
+
+        <p class="category-desc" th:if="${selectedType != ''}"
+           th:text="#{|gear.category.${selectedType}.description|}">Description</p>
+
+        <p th:if="${#lists.isEmpty(accessories)}" th:text="#{filter.noResult}">No result.</p>
+
+        <div class="catalog-grid">
+            <a th:each="accessory : ${accessories}"
+               th:href="@{/accessories/{ref}(ref=${accessory.ref})}"
+               class="catalog-card">
+                <img th:src="@{'/images/content/accessories/' + ${accessory.ref} + '.png'}"
+                     th:alt="${accessory.name}">
+                <p class="brand" th:text="${accessory.brand}">Shimano</p>
+                <h3 th:text="${accessory.name}">Element Short Sleeve</h3>
+                <span class="price" th:text="${accessory.price} + ' €'">550 €</span>
+            </a>
+        </div>
+
+    </div>
+</main>
+</body>
+</html>

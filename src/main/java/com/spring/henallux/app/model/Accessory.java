@@ -1,3 +1,4 @@
+
 package com.spring.henallux.app.model;
 
 import java.math.BigDecimal;
@@ -15,7 +16,7 @@ public class Accessory implements Product {
     private String type;
     private String brand;
 
-    public Accessory(String ref, String name, BigDecimal price, String type, String brand) throws Exception {
+    public Accessory(String ref, String name, BigDecimal price, String type, String brand) {
         setRef(ref);
         setName(name);
         setPrice(price);
@@ -27,9 +28,9 @@ public class Accessory implements Product {
         return ref;
     }
 
-    public void setRef(String ref) throws Exception {
+    public void setRef(String ref) {
         if (ref == null || ref.trim().isEmpty()) {
-            throw new Exception("invalid ref");
+            throw new IllegalArgumentException("invalid ref");
         }
         this.ref = ref;
     }
@@ -38,9 +39,9 @@ public class Accessory implements Product {
         return name;
     }
 
-    public void setName(String name) throws Exception {
+    public void setName(String name) {
         if (name == null || name.trim().isEmpty()) {
-            throw new Exception("invalid name");
+            throw new IllegalArgumentException("invalid name");
         }
         this.name = name;
     }
@@ -49,9 +50,9 @@ public class Accessory implements Product {
         return price;
     }
 
-    public void setPrice(BigDecimal price) throws Exception {
+    public void setPrice(BigDecimal price) {
         if (price == null || price.compareTo(BigDecimal.ZERO) < 0) {
-            throw new Exception("invalid price");
+            throw new IllegalArgumentException("invalid price");
         }
         this.price = price;
     }
@@ -60,9 +61,9 @@ public class Accessory implements Product {
         return type;
     }
 
-    public void setType(String type) throws Exception {
+    public void setType(String type) {
         if (type == null) {
-            throw new Exception("Type can not be null");
+            throw new IllegalArgumentException("Type cannot be null");
         }
         this.type = type;
     }
@@ -71,9 +72,9 @@ public class Accessory implements Product {
         return brand;
     }
 
-    public void setBrand(String brand) throws Exception {
+    public void setBrand(String brand) {
         if (brand == null) {
-            throw new Exception("brand can not be null");
+            throw new IllegalArgumentException("Brand cannot be null");
         }
         this.brand = brand;
     }
@@ -101,4 +102,3 @@ public class Accessory implements Product {
         return Objects.hash(ref);
     }
 }
-
