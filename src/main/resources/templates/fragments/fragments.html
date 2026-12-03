@@ -24,7 +24,7 @@
 
     <p th:text="#{filter.title}">Filter by</p>
 
-    <select name="type" aria-label="Type" onchange="this.form.submit()">
+    <select name="type" onchange="this.form.submit()">
         <option value="" th:text="#{filter.type}">Type</option>
         <option th:each="type : ${types}"
                 th:value="${type}"
@@ -32,7 +32,7 @@
                 th:selected="${type == selectedType}">Clothes</option>
     </select>
 
-    <select name="maxPrice" aria-label="Price" onchange="this.form.submit()">
+    <select name="maxPrice" onchange="this.form.submit()">
         <option value="" th:text="#{filter.price}">Price</option>
         <option value="100"  th:selected="${selectedPrice == 100}">&lt; 100 €</option>
         <option value="500"  th:selected="${selectedPrice == 500}">&lt; 500 €</option>
@@ -51,7 +51,7 @@
         <option value="" th:text="#{filter.type}">Type</option>
         <option th:each="type : ${types}"
                 th:value="${type}"
-                th:text="${type}"
+                th:text="#{|catalog.category.${type}|}"
                 th:selected="${type == selectedType}">Road
         </option>
     </select>
@@ -65,7 +65,7 @@
         <option value="2000" th:selected="${selectedPrice == 2000}">&lt; 2000 €</option>
     </select>
 
-    <select name="size" aria-label="Size" onchange="this.form.submit()">
+    <select name="size" onchange="this.form.submit()">
         <option value="" th:text="#{filter.size}">Size</option>
         <option th:each="size : ${sizes}"
                 th:value="${size}"
@@ -74,7 +74,7 @@
         </option>
     </select>
 
-    <select name="color" aria-label="Color" onchange="this.form.submit()">
+    <select name="color" onchange="this.form.submit()">
         <option value="" th:text="#{filter.color}">Color</option>
         <option th:each="color : ${colors}"
                 th:value="${color}"
