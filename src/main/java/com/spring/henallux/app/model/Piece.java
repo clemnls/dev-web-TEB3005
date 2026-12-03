@@ -12,7 +12,7 @@ public class Piece {
     private BigDecimal price;
     private Integer quantity;
 
-    public Piece(String ref, String name, BigDecimal price, Integer quantity) throws Exception {
+    public Piece(String ref, String name, BigDecimal price, Integer quantity)  {
         setRef(ref);
         setName(name);
         setPrice(price);
@@ -23,8 +23,8 @@ public class Piece {
         return ref;
     }
 
-    public void setRef(String ref) throws Exception {
-        if (ref == null || ref.trim().isEmpty()) throw new Exception("invalid ref");
+    public void setRef(String ref)  {
+        if (ref == null || ref.trim().isEmpty()) throw new IllegalArgumentException("invalid ref");
         this.ref = ref;
     }
 
@@ -32,8 +32,8 @@ public class Piece {
         return name;
     }
 
-    public void setName(String name) throws Exception {
-        if (name == null || name.trim().isEmpty()) throw new Exception("invalid name");
+    public void setName(String name)  {
+        if (name == null || name.trim().isEmpty()) throw new IllegalArgumentException("invalid name");
         this.name = name;
     }
 
@@ -41,8 +41,8 @@ public class Piece {
         return price;
     }
 
-    public void setPrice(BigDecimal price) throws Exception {
-        if (price == null || price.compareTo(BigDecimal.ZERO) < 0) throw new Exception("invalid price");
+    public void setPrice(BigDecimal price)  {
+        if (price == null || price.compareTo(BigDecimal.ZERO) < 0) throw new IllegalArgumentException("invalid price");
         this.price = price;
     }
 
@@ -50,8 +50,8 @@ public class Piece {
         return quantity;
     }
 
-    public void setQuantity(Integer quantity) throws Exception {
-        if (quantity == null || quantity < 0) throw new Exception("invalid quantity");
+    public void setQuantity(Integer quantity)  {
+        if (quantity == null || quantity < 0) throw new IllegalArgumentException("invalid quantity");
         this.quantity = quantity;
     }
 

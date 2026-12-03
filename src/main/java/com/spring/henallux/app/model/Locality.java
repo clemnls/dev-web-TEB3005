@@ -12,7 +12,7 @@ public class Locality {
     private String name;
     private Country country;
 
-    public Locality(String postalCode, String name, Country country) throws Exception {
+    public Locality(String postalCode, String name, Country country)  {
         setPostalCode(postalCode);
         setName(name);
         setCountry(country);
@@ -22,9 +22,9 @@ public class Locality {
         return postalCode;
     }
 
-    public void setPostalCode(String postalCode) throws Exception {
+    public void setPostalCode(String postalCode)  {
         if (postalCode == null || postalCode.trim().isEmpty()) {
-            throw new Exception("Postal code can not be empty");
+            throw new IllegalArgumentException("Postal code can not be empty");
         }
         this.postalCode = postalCode;
     }
@@ -33,9 +33,9 @@ public class Locality {
         return name;
     }
 
-    public void setName(String name) throws Exception {
+    public void setName(String name)  {
         if (name == null || name.trim().isEmpty()) {
-            throw new Exception("Locality name can not be empty");
+            throw new IllegalArgumentException("Locality name can not be empty");
         }
         this.name = name;
     }
@@ -44,9 +44,9 @@ public class Locality {
         return country;
     }
 
-    public void setCountry(Country country) throws Exception {
+    public void setCountry(Country country)  {
         if (country == null) {
-            throw new Exception("Country can not be null");
+            throw new IllegalArgumentException("Country can not be null");
         }
         this.country = country;
     }

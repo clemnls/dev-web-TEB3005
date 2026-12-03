@@ -20,7 +20,7 @@ public class Order {
     private ArrayList<OrderLine> orderLines;
 
     public Order(Integer id, LocalDateTime createdAt, BigDecimal totalPrice,
-                 Client client, ArrayList<OrderLine> orderLines) throws Exception {
+                 Client client, ArrayList<OrderLine> orderLines)  {
         setId(id);
         setCreatedAt(createdAt);
         setTotalPrice(totalPrice);
@@ -28,16 +28,16 @@ public class Order {
         setOrderLines(orderLines);
     }
 
-    public Order(BigDecimal totalPrice, LocalDateTime createdAt, Client client, ArrayList<OrderLine> orderLines) throws Exception {
+    public Order(BigDecimal totalPrice, LocalDateTime createdAt, Client client, ArrayList<OrderLine> orderLines)  {
         this(null, createdAt, totalPrice, client, orderLines);
     }
 
-    public Order(BigDecimal totalPrice, Client client, ArrayList<OrderLine> orderLines) throws Exception {
+    public Order(BigDecimal totalPrice, Client client, ArrayList<OrderLine> orderLines)  {
         this(null, LocalDateTime.now(), totalPrice, client, orderLines);
     }
 
     public Order(Integer id, BigDecimal totalPrice,
-                 Client client, ArrayList<OrderLine> orderLines) throws Exception {
+                 Client client, ArrayList<OrderLine> orderLines)  {
         this(id, LocalDateTime.now(), totalPrice, client, orderLines);
     }
 
@@ -58,9 +58,9 @@ public class Order {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) throws Exception {
+    public void setCreatedAt(LocalDateTime createdAt)  {
         if (createdAt == null) {
-            throw new Exception("CreatedAt can not be null");
+            throw new IllegalArgumentException("CreatedAt can not be null");
         }
         this.createdAt = createdAt;
     }
@@ -69,9 +69,9 @@ public class Order {
         return totalPrice;
     }
 
-    public void setTotalPrice(BigDecimal totalPrice) throws Exception {
+    public void setTotalPrice(BigDecimal totalPrice)  {
         if (totalPrice == null || totalPrice.compareTo(BigDecimal.ZERO) < 0) {
-            throw new Exception("Total price is invalid");
+            throw new IllegalArgumentException("Total price is invalid");
         }
         this.totalPrice = totalPrice;
     }
@@ -80,9 +80,9 @@ public class Order {
         return client;
     }
 
-    public void setClient(Client client) throws Exception {
+    public void setClient(Client client)  {
         if (client == null) {
-            throw new Exception("Client can not be null");
+            throw new IllegalArgumentException("Client can not be null");
         }
         this.client = client;
     }
@@ -91,16 +91,16 @@ public class Order {
         return orderLines;
     }
 
-    public void setOrderLines(ArrayList<OrderLine> orderLines) throws Exception {
+    public void setOrderLines(ArrayList<OrderLine> orderLines)  {
         if (orderLines == null) {
-            throw new Exception("Order lines can not be null");
+            throw new IllegalArgumentException("Order lines can not be null");
         }
         this.orderLines = orderLines;
     }
 
-    public void addOrderLine(OrderLine orderLine) throws Exception {
+    public void addOrderLine(OrderLine orderLine)  {
         if (orderLine == null) {
-            throw new Exception("Order line can not be null");
+            throw new IllegalArgumentException("Order line can not be null");
         }
         orderLines.add(orderLine);
     }

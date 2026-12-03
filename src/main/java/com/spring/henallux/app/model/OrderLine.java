@@ -13,7 +13,7 @@ public class OrderLine {
     private int quantity;
     private BigDecimal unitPrice;
 
-    public OrderLine(Product product, int quantity, BigDecimal unitPrice) throws Exception {
+    public OrderLine(Product product, int quantity, BigDecimal unitPrice)  {
         setProduct(product);
         setQuantity(quantity);
         setUnitPrice(unitPrice);
@@ -23,9 +23,9 @@ public class OrderLine {
         return product;
     }
 
-    public void setProduct(Product product) throws Exception {
+    public void setProduct(Product product)  {
         if (product == null) {
-            throw new Exception("Product can not be null");
+            throw new IllegalArgumentException("Product can not be null");
         }
         this.product = product;
     }
@@ -34,9 +34,9 @@ public class OrderLine {
         return quantity;
     }
 
-    public void setQuantity(int quantity) throws Exception {
+    public void setQuantity(int quantity)  {
         if (quantity <= 0) {
-            throw new Exception("Quantity must be positive");
+            throw new IllegalArgumentException("Quantity must be positive");
         }
         this.quantity = quantity;
     }
@@ -45,9 +45,9 @@ public class OrderLine {
         return unitPrice;
     }
 
-    public void setUnitPrice(BigDecimal unitPrice) throws Exception {
+    public void setUnitPrice(BigDecimal unitPrice)  {
         if (unitPrice == null || unitPrice.compareTo(BigDecimal.ZERO) < 0) {
-            throw new Exception("Unit price is invalid");
+            throw new IllegalArgumentException("Unit price is invalid");
         }
         this.unitPrice = unitPrice;
     }

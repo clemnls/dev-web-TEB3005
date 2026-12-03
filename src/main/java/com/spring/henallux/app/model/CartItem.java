@@ -11,7 +11,7 @@ public class CartItem {
     private BigDecimal unitPrice;
     private int quantity;
 
-    public CartItem(Product product, int quantity) throws Exception {
+    public CartItem(Product product, int quantity)  {
         setProduct(product);
         setQuantity(quantity);
         setUnitPrice(product.getPrice());
@@ -21,9 +21,9 @@ public class CartItem {
         return product;
     }
 
-    public void setProduct(Product product) throws Exception {
+    public void setProduct(Product product)  {
         if (product == null){
-            throw new Exception("Product can not be null");
+            throw new IllegalArgumentException("Product can not be null");
         }
         this.product = product;
     }
@@ -32,9 +32,9 @@ public class CartItem {
         return unitPrice;
     }
 
-    public void setUnitPrice(BigDecimal unitPrice) throws Exception {
+    public void setUnitPrice(BigDecimal unitPrice)  {
         if (unitPrice == null || unitPrice.compareTo(BigDecimal.ZERO) < 0){
-            throw new Exception("invalid price");
+            throw new IllegalArgumentException("invalid price");
         }
         this.unitPrice = unitPrice;
     }
@@ -43,9 +43,9 @@ public class CartItem {
         return quantity;
     }
 
-    public void setQuantity(int quantity) throws Exception {
+    public void setQuantity(int quantity)  {
         if (quantity <= 0){
-            throw new Exception("invalid quantity");
+            throw new IllegalArgumentException("invalid quantity");
         }
         this.quantity = quantity;
     }

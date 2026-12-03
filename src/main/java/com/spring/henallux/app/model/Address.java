@@ -13,7 +13,7 @@ public class Address {
     private Locality locality;
 
     public Address(String streetName, Integer streetNumber,
-                   String boxNumber, Locality locality) throws Exception {
+                   String boxNumber, Locality locality) {
         setStreetName(streetName);
         setStreetNumber(streetNumber);
         setBoxNumber(boxNumber);
@@ -22,17 +22,18 @@ public class Address {
 
     public Address(String streetName, Integer streetNumber,
                    String boxNumber, String postalCode,
-                   String name, Country country) throws Exception {
-        this(streetName, streetNumber, boxNumber, new Locality(postalCode, name, country));
+                   String name, Country country) {
+        this(streetName, streetNumber, boxNumber,
+                new Locality(postalCode, name, country));
     }
 
     public String getStreetName() {
         return streetName;
     }
 
-    public void setStreetName(String streetName) throws Exception {
+    public void setStreetName(String streetName) {
         if (streetName == null || streetName.trim().isEmpty()) {
-            throw new Exception("Street name can not be empty");
+            throw new IllegalArgumentException("Street name cannot be empty");
         }
         this.streetName = streetName;
     }
@@ -41,9 +42,9 @@ public class Address {
         return streetNumber;
     }
 
-    public void setStreetNumber(Integer streetNumber) throws Exception {
+    public void setStreetNumber(Integer streetNumber) {
         if (streetNumber == null) {
-            throw new Exception("Street number can not be empty");
+            throw new IllegalArgumentException("Street number cannot be empty");
         }
         this.streetNumber = streetNumber;
     }
@@ -60,9 +61,9 @@ public class Address {
         return locality;
     }
 
-    public void setLocality(Locality locality) throws Exception {
+    public void setLocality(Locality locality) {
         if (locality == null) {
-            throw new Exception("Locality can not be null");
+            throw new IllegalArgumentException("Locality cannot be null");
         }
         this.locality = locality;
     }

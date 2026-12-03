@@ -21,7 +21,7 @@ public class Bike implements Product {
     private Decoration decoration;
     private List<PieceQuantity> pieces;
 
-    public Bike(String ref, Model modelRef, BigDecimal price, boolean isNew, boolean isForChildren, boolean isInStock, String certification) throws Exception {
+    public Bike(String ref, Model modelRef, BigDecimal price, boolean isNew, boolean isForChildren, boolean isInStock, String certification)  {
         setRef(ref);
         setModelRef(modelRef);
         setPrice(price);
@@ -36,9 +36,9 @@ public class Bike implements Product {
         return ref;
     }
 
-    public void setRef(String ref) throws Exception {
+    public void setRef(String ref)  {
         if (ref == null || ref.trim().isEmpty()) {
-            throw new Exception("invalide ref");
+            throw new IllegalArgumentException("invalide ref");
         }
         this.ref = ref;
     }
@@ -47,9 +47,9 @@ public class Bike implements Product {
         return modelRef;
     }
 
-    public void setModelRef(Model modelRef) throws Exception {
+    public void setModelRef(Model modelRef)  {
         if (modelRef == null) {
-            throw new Exception("Model can not be null");
+            throw new IllegalArgumentException("Model can not be null");
         }
         this.modelRef = modelRef;
     }
@@ -58,9 +58,9 @@ public class Bike implements Product {
         return price;
     }
 
-    public void setPrice(BigDecimal price) throws Exception {
+    public void setPrice(BigDecimal price)  {
         if (price == null || price.compareTo(BigDecimal.ZERO) < 0) {
-            throw new Exception("Prix invalide");
+            throw new IllegalArgumentException("Prix invalide");
         }
         this.price = price;
     }
@@ -97,7 +97,7 @@ public class Bike implements Product {
         this.certification = certification;
     }
 
-    public void setDecoration(String pattern, String color) throws Exception {
+    public void setDecoration(String pattern, String color)  {
         if (pattern != null && color != null){
             this.decoration = new Decoration(pattern, color);
         }
@@ -115,8 +115,8 @@ public class Bike implements Product {
         return pieces;
     }
 
-    public void setPieces(List<PieceQuantity> pieces) throws Exception {
-        if (pieces == null) throw new Exception("Pieces can not be null");
+    public void setPieces(List<PieceQuantity> pieces)  {
+        if (pieces == null) throw new IllegalArgumentException("Pieces can not be null");
         this.pieces = pieces;
     }
 

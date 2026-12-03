@@ -12,16 +12,16 @@ public class Decoration {
     private String pattern;
     private String color;
 
-    public Decoration(String pattern, String color) throws Exception {
+    public Decoration(String pattern, String color)  {
         setDecoration(pattern, color);
     }
 
-    public void setDecoration(String pattern, String color) throws Exception {
+    public void setDecoration(String pattern, String color)  {
         if ((pattern == null) == (color == null)) {
             this.pattern = pattern;
             this.color = color;
         } else {
-            throw new Exception("pattern and color must be both set or both null");
+            throw new IllegalArgumentException("pattern and color must be both set or both null");
         }
     }
 

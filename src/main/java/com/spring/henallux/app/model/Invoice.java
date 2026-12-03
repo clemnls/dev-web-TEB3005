@@ -19,7 +19,7 @@ public class Invoice {
     private boolean isPaid;
 
     public Invoice(Integer refInvoice, Client client, Order order, LocalDateTime invoiceDate,
-                   BigDecimal amount, String paymentMethod, boolean isPaid) throws Exception {
+                   BigDecimal amount, String paymentMethod, boolean isPaid)  {
         setRefInvoice(refInvoice);
         setClient(client);
         setOrder(order);
@@ -29,7 +29,7 @@ public class Invoice {
         setIsPaid(isPaid);
     }
 
-    public Invoice(Client client, Order order, BigDecimal amount) throws Exception {
+    public Invoice(Client client, Order order, BigDecimal amount)  {
         this(null, client, order, LocalDateTime.now(), amount, null, false);
     }
 
@@ -53,9 +53,9 @@ public class Invoice {
         return order;
     }
 
-    public void setOrder(Order order) throws Exception {
+    public void setOrder(Order order)  {
         if (order == null) {
-            throw new Exception("Order can not be null");
+            throw new IllegalArgumentException("Order can not be null");
         }
         this.order = order;
     }
@@ -64,9 +64,9 @@ public class Invoice {
         return invoiceDate;
     }
 
-    public void setInvoiceDate(LocalDateTime invoiceDate) throws Exception {
+    public void setInvoiceDate(LocalDateTime invoiceDate)  {
         if (invoiceDate == null) {
-            throw new Exception("Invoice date can not be null");
+            throw new IllegalArgumentException("Invoice date can not be null");
         }
         this.invoiceDate = invoiceDate;
     }
@@ -75,9 +75,9 @@ public class Invoice {
         return amount;
     }
 
-    public void setAmount(BigDecimal amount) throws Exception {
+    public void setAmount(BigDecimal amount)  {
         if (amount == null || amount.compareTo(BigDecimal.ZERO) < 0) {
-            throw new Exception("Amount is invalid");
+            throw new IllegalArgumentException("Amount is invalid");
         }
         this.amount = amount;
     }
@@ -86,7 +86,7 @@ public class Invoice {
         return paymentMethod;
     }
 
-    public void setPaymentMethod(String paymentMethod) throws Exception {
+    public void setPaymentMethod(String paymentMethod)  {
         this.paymentMethod = paymentMethod;
     }
 

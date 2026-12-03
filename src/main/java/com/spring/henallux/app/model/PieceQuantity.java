@@ -7,7 +7,7 @@ public class PieceQuantity {
     private Piece piece;
     private int quantity;
 
-    public PieceQuantity(Piece piece, int quantity) throws Exception {
+    public PieceQuantity(Piece piece, int quantity)  {
         setPiece(piece);
         setQuantity(quantity);
     }
@@ -16,8 +16,8 @@ public class PieceQuantity {
         return piece;
     }
 
-    public void setPiece(Piece piece) throws Exception {
-        if (piece == null) throw new Exception("Piece can not be null");
+    public void setPiece(Piece piece)  {
+        if (piece == null) throw new IllegalArgumentException("Piece can not be null");
         this.piece = piece;
     }
 
@@ -25,8 +25,8 @@ public class PieceQuantity {
         return quantity;
     }
 
-    public void setQuantity(int quantity) throws Exception {
-        if (quantity <= 0) throw new Exception("invalid quantity");
+    public void setQuantity(int quantity)  {
+        if (quantity <= 0) throw new IllegalArgumentException("invalid quantity");
         this.quantity = quantity;
     }
 

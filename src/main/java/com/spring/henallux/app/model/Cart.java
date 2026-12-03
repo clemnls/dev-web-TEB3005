@@ -26,9 +26,9 @@ public class Cart {
         return items;
     }
 
-    public void setItems(ArrayList<CartItem> items) throws Exception {
+    public void setItems(ArrayList<CartItem> items)  {
         if (items == null){
-            throw new Exception("Items can not be null");
+            throw new IllegalArgumentException("Items can not be null");
         }
         this.items = items;
     }
@@ -40,11 +40,11 @@ public class Cart {
      *
      * @param product the product to add
      * @param quantity the quantity to add
-     * @throws Exception if the product is null or the quantity is invalid
+     * @ if the product is null or the quantity is invalid
      */
-    public void addItem(Product product, int quantity) throws Exception {
+    public void addItem(Product product, int quantity)  {
         if (product == null) {
-            throw new Exception("Product can not be null");
+            throw new IllegalArgumentException("Product can not be null");
         }
 
         int i = 0;
