@@ -53,12 +53,17 @@
             </div>
             <div class="cards-view">
                 <div class="cards">
-                    <article class="card" th:each="bike : ${bikes}">
-                        <img th:src="@{'/images/bikes/' + ${bike.ref} + '.jpg'}"
-                             th:alt="${bike.modelRef.name}">
-                        <p class="cat" th:text="${bike.modelRef.type + ' - ' + bike.modelRef.brand}"></p>
-                        <h3 th:text="${bike.modelRef.name}"></h3>
-                        <p class="price" th:text="${bike.price + ' €'}"></p>
+                    <article class="card" th:each="model : ${models}">
+                        <a th:href="@{/models/{ref}(ref=${model.ref})}">
+                            <img th:src="@{'/images/content/models/' + ${model.ref} + '.png'}"
+                                 th:alt="${model.name}">
+
+                            <p class="cat" th:text="${model.type + ' - ' + model.brand}"></p>
+
+                            <h3 th:text="${model.name}"></h3>
+
+                            <p class="price" th:text="${model.price + ' €'}"></p>
+                        </a>
                     </article>
                 </div>
             </div>
@@ -77,10 +82,12 @@
             <div class="cards-view">
                 <div class="cards">
                     <article class="card" th:each="accessory : ${accessories}">
-                        <img th:src="@{'/images/accessory/' + ${accessory.ref} + '.jpg'}"
-                             th:alt="${accessory.name}">
-                        <h3 th:text="${accessory.brand} + ' - ' + ${accessory.name}"></h3>
-                        <p class="price" th:text="${accessory.price + ' €'}"></p>
+                        <a th:href="@{/accessories/{ref}(ref=${accessory.ref})}">
+                            <img th:src="@{'/images/content/accessories/' + ${accessory.ref} + '.png'}"
+                                 th:alt="${accessory.name}">
+                            <h3 th:text="${accessory.brand} + ' - ' + ${accessory.name}"></h3>
+                            <p class="price" th:text="${accessory.price + ' €'}"></p>
+                        </a>
                     </article>
                 </div>
             </div>
