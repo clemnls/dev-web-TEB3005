@@ -21,6 +21,10 @@ public class AccessoryService {
         return accessoryDataAccess.findAllTypes();
     }
 
+    public Accessory findByRef(String ref) {
+        return accessoryDataAccess.findByRef(ref);
+    }
+
     public Map<String, List<Accessory>> getCatalogPreview() {
         Map<String, List<Accessory>> preview = new LinkedHashMap<>();
         for (String type : accessoryDataAccess.findAllTypes()) {

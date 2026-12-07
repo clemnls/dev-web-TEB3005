@@ -25,6 +25,11 @@ public class AccessoryDAO implements AccessoryDataAccess{
     }
 
     @Override
+    public Accessory findByRef(String ref) {
+        return mapper.accessoryEntityToAccessory(accessoryRepository.findById(ref).orElse(null));
+    }
+
+    @Override
     public List<Accessory> findRandom6(){
         return mapper.accessoryToAccessoryEntity(accessoryRepository.findRandom6());
     }

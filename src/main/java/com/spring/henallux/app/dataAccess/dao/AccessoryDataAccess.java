@@ -7,6 +7,7 @@ import java.util.List;
 
 public interface AccessoryDataAccess {
     List<String> findAllTypes();
+    Accessory findByRef(String ref);
     List<Accessory> findRandom6();
     List<Accessory> findTop3ByType(String type);
     List<Accessory> findAllByType(String type);

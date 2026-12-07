@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <title th:text="${accessory.name}">Accessory</title>
+    <link rel="stylesheet" th:href="@{/css/detail.css}">
+    <script th:src="@{/script/script.js}"></script>
+</head>
+
+<body>
+<main layout:fragment="main-content">
+    <div class="product">
+
+        <a class="product-back" th:href="@{/gear}">
+            <span th:text="#{catalog.back}">Back</span>
+        </a>
+
+        <div class="product-layout">
+
+            <div class="product-gallery">
+                <div class="product-image accessory">
+                    <img th:src="@{'/images/content/accessories/' + ${accessory.ref} + '.png'}"
+                         th:alt="${accessory.name}">
+                </div>
+            </div>
+
+            <div class="product-details">
+                <p class="product-title"
+                   th:text="#{'catalog.accessory.' + ${accessory.type}} + ' - ' + ${accessory.brand}">
+                    Accessories – Brand
+                </p>
+
+                <h1 class="product-name" th:text="${accessory.name}">Accessory name</h1>
+
+                <p class="product-price" th:text="${accessory.price} + ' €'">9999.00 €</p>
+
+                <form method="post" th:action="@{/cart/add}">
+                    <input type="hidden" name="accessoryRef" th:value="${accessory.ref}">
+
+                    <div class="buy-row">
+                        <div class="qty">
+                            <button type="button" onclick="changeQuantity(-1)">−</button>
+                            <input id="quantity" type="number" name="quantity" value="1" min="1" required>
+                            <button type="button" onclick="changeQuantity(1)">+</button>
+                        </div>
+
+                        <button class="btn-add" type="submit" th:text="#{cart.addToCart}">Add to cart</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
