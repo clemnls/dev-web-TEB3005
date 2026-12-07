@@ -1,7 +1,7 @@
 package com.spring.henallux.app.controller;
 
 import org.springframework.ui.Model;
-import com.spring.henallux.app.service.CatalogService;
+import com.spring.henallux.app.service.ModelService;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -13,30 +13,30 @@ import java.util.List;
 @Controller
 public class CatalogController {
 
-    private final CatalogService catalogService;
+    private final ModelService modelService;
 
-    public CatalogController(CatalogService catalogService) {
-        this.catalogService = catalogService;
+    public CatalogController(ModelService modelService) {
+        this.modelService = modelService;
     }
 
     @ModelAttribute("types")
     public List<String> types() {
-        return catalogService.getTypes();
+        return modelService.getTypes();
     }
 
     @ModelAttribute("sizes")
     public List<Integer> sizes() {
-        return catalogService.getSizes();
+        return modelService.getSizes();
     }
 
     @ModelAttribute("colors")
     public List<String> colors() {
-        return catalogService.getColors();
+        return modelService.getColors();
     }
 
     @GetMapping("/catalog")
     public String catalog(Model uiModel) {
-        uiModel.addAttribute("catalog", catalogService.getCatalogPreview());
+        uiModel.addAttribute("catalog", modelService.getCatalogPreview());
         return "catalog";
     }
 
@@ -52,7 +52,7 @@ public class CatalogController {
                          @RequestParam(defaultValue = "") String color,
                          @RequestParam(defaultValue = "") String search,
                          org.springframework.ui.Model uiModel) {
-        uiModel.addAttribute("models", catalogService.search(type, size, maxPrice, color, search));
+        uiModel.addAttribute("models", modelService.search(type, size, maxPrice, color, search));
         uiModel.addAttribute("selectedType", type);
         uiModel.addAttribute("selectedPrice", maxPrice);
         uiModel.addAttribute("selectedSize", size);

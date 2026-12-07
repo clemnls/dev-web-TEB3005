@@ -7,6 +7,7 @@ import java.util.List;
 
 public interface ModelDataAccess {
     List<String> findAllTypes();
+    Model findByRef(String ref);
     List<Model> findRandom6();
     List<Model> findTop3ByType(String type);
     List<Model> findAllByType(String type);

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <title th:text="${bikeModel.name}">Bike</title>
+    <link rel="stylesheet" th:href="@{/css/detail.css}">
+    <script th:src="@{/script/script.js}"></script>
+</head>
+
+<body>
+<main layout:fragment="main-content">
+    <div class="product">
+
+        <a class="product-back" th:href="@{/catalog}">
+            <span th:text="#{catalog.back}">Back</span>
+        </a>
+
+        <div class="product-layout">
+
+            <div class="product-image bike">
+                <img th:src="@{'/images/content/models/' + ${bikeModel.ref} + '.png'}" th:alt="${bikeModel.name}">
+            </div>
+
+            <div class="product-details">
+                <p class="product-title"
+                   th:text="#{'catalog.category.' + ${bikeModel.type}} + ' - ' + ${bikeModel.brand}">
+                    Type - Brand
+                </p>
+
+                <h1 class="product-name" th:text="${bikeModel.name}">Bike Name</h1>
+
+                <p class="product-price" th:text="'€' + ${bikeModel.price}">€9999.99</p>
+
+                <ul class="product-specifications">
+                    <li>
+                        <span class="label" th:text="#{bike.size}">Size</span>
+                        <span th:text="${bikeModel.size}">100</span>
+                    </li>
+
+                    <li>
+                        <span class="label" th:text="#{bike.weight}">Weight</span>
+                        <span th:text="${bikeModel.weight} + ' kg'">100 kg</span>
+                    </li>
+
+                    <li>
+                        <span class="label" th:text="#{bike.audience}">Audience</span>
+                        <span th:text="${bikeModel.isForChildren} ? #{bike.children} : #{bike.adult}">Adult</span>
+                    </li>
+                </ul>
+
+                <p class="stock in" th:if="${inStock}" th:text="#{bike.inStock}">In stock</p>
+                <p class="stock out" th:unless="${inStock}" th:text="#{bike.outOfStock}">Out of stock</p>
+
+                <form th:if="${inStock}" method="post" th:action="@{/cart/add}">
+                    <input type="hidden" name="modelRef" th:value="${bikeModel.ref}">
+
+                    <fieldset class="product-color">
+                        <legend th:text="#{bike.color}">Color</legend>
+
+                        <div class="swatches">
+                            <label class="swatch" th:each="color : ${colors}">
+                                <input type="radio" name="color" th:value="${color}" th:title="${color}" required>
+                                <span th:style="|background-color: ${color};|"></span>
+                            </label>
+                        </div>
+                    </fieldset>
+
+                    <div class="buy-row">
+                        <div class="qty">
+                            <button type="button" onclick="changeQuantity(-1)">−</button>
+                            <input id="quantity" type="number" name="quantity" value="1" min="1" th:max="${bikes.size()}">
+                            <button type="button" onclick="changeQuantity(1)">+</button>
+                        </div>
+
+                        <button class="btn-add" type="submit" th:text="#{cart.addToCart}">Add to cart</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

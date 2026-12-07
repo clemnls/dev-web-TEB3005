@@ -1,0 +1,21 @@
+package com.spring.henallux.app.dataAccess.repository;
+
+import com.spring.henallux.app.dataAccess.entity.BikeEntity;
+import com.spring.henallux.app.dataAccess.entity.BikeId;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+
+public interface BikeRepository extends JpaRepository<BikeEntity, BikeId> {
+    List<BikeEntity> findAllByModelRefAndIsInStockTrue(String modelRef);
+
+    @Query("""
+                SELECT DISTINCT b.decoration.id.color
+                FROM BikeEntity b
+                WHERE b.model.ref = :modelRef
+                AND b.decoration IS NOT NULL
+            """)
+    List<String> findAllColorsByModelRef(@Param("modelRef") String modelRef);
+}

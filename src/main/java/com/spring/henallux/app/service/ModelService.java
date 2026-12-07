@@ -10,16 +10,20 @@ import java.util.List;
 import java.util.Map;
 
 @Service
-public class CatalogService {
+public class ModelService {
 
     private final ModelDataAccess modelDataAccess;
 
-    public CatalogService(ModelDataAccess modelDataAccess) {
+    public ModelService(ModelDataAccess modelDataAccess) {
         this.modelDataAccess = modelDataAccess;
     }
 
     public List<String> getTypes() {
         return modelDataAccess.findAllTypes();
+    }
+
+    public Model findByRef(String ref) {
+        return modelDataAccess.findByRef(ref);
     }
 
     public Map<String, List<Model>> getCatalogPreview() {

@@ -73,30 +73,29 @@ public class BikeEntity {
         this.model = model;
     }
 
-    public boolean isNew() {
+    public boolean getIsNew() {
         return isNew;
     }
 
-    public void setNew(boolean isNew) {
+    public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
 
-    public boolean isForChildren() {
+    public boolean getIsForChildren() {
         return isForChildren;
     }
 
-    public void setForChildren(boolean isForChildren) {
+    public void setIsForChildren(boolean isForChildren) {
         this.isForChildren = isForChildren;
     }
 
-    public boolean isInStock() {
+    public boolean getIsInStock() {
         return isInStock;
     }
 
-    public void setInStock(boolean isInStock) {
+    public void setIsInStock(boolean isInStock) {
         this.isInStock = isInStock;
     }
-
     public String getCertification() {
         return certification;
     }

@@ -1,5 +1,6 @@
 package com.spring.henallux.app.dataAccess.dao;
 
+import com.spring.henallux.app.dataAccess.entity.ModelEntity;
 import com.spring.henallux.app.dataAccess.repository.ModelRepository;
 import com.spring.henallux.app.dataAccess.util.ModelMapper;
 import com.spring.henallux.app.model.Model;
@@ -26,6 +27,11 @@ public class ModelDAO implements ModelDataAccess {
         return modelRepository.findAllTypes();
     }
 
+    @Override
+    public Model findByRef(String ref) {
+        ModelEntity entity = modelRepository.findById(ref).orElse(null);
+        return mapper.modelEntityToModel(entity);
+    }
     @Override
     public List<Model> findRandom6(){
         return mapper.modelEntitiesToModels(modelRepository.findRandom6());
