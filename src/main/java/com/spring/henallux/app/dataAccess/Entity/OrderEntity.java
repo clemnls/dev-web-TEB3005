@@ -1,4 +1,6 @@
-package com.spring.henallux.app.dataAccess.entity;
+package com.spring.henallux.app.dataAccess.Entity;
+
+import com.spring.henallux.app.dataAccess.Entity.*;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
