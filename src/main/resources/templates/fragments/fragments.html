@@ -24,7 +24,7 @@
 
     <p th:text="#{filter.title}">Filter by</p>
 
-    <select name="type" onchange="this.form.submit()">
+    <select name="type" >
         <option value="" th:text="#{filter.type}">Type</option>
         <option th:each="type : ${types}"
                 th:value="${type}"
@@ -32,7 +32,7 @@
                 th:selected="${type == selectedType}">Clothes</option>
     </select>
 
-    <select name="maxPrice" onchange="this.form.submit()">
+    <select name="maxPrice" >
         <option value="" th:text="#{filter.price}">Price</option>
         <option value="100"  th:selected="${selectedPrice == 100}">&lt; 100 €</option>
         <option value="500"  th:selected="${selectedPrice == 500}">&lt; 500 €</option>
@@ -47,7 +47,7 @@
 
     <p th:text="#{filter.title}">Filter by</p>
 
-    <select name="type" onchange="this.form.submit()">
+    <select name="type" >
         <option value="" th:text="#{filter.type}">Type</option>
         <option th:each="type : ${types}"
                 th:value="${type}"
@@ -56,7 +56,7 @@
         </option>
     </select>
 
-    <select name="maxPrice" onchange="this.form.submit()">
+    <select name="maxPrice" >
         <option value="" th:text="#{filter.price}">Price</option>
         <option value="200" th:selected="${selectedPrice == 200}">&lt; 200 €</option>
         <option value="500" th:selected="${selectedPrice == 500}">&lt; 500 €</option>
@@ -65,7 +65,7 @@
         <option value="2000" th:selected="${selectedPrice == 2000}">&lt; 2000 €</option>
     </select>
 
-    <select name="size" onchange="this.form.submit()">
+    <select name="size" >
         <option value="" th:text="#{filter.size}">Size</option>
         <option th:each="size : ${sizes}"
                 th:value="${size}"
@@ -74,7 +74,7 @@
         </option>
     </select>
 
-    <select name="color" onchange="this.form.submit()">
+    <select name="color" >
         <option value="" th:text="#{filter.color}">Color</option>
         <option th:each="color : ${colors}"
                 th:value="${color}"
