@@ -1,5 +1,11 @@
 package com.spring.henallux.app.model;
 
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import java.util.Collection;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -7,7 +13,7 @@ import java.util.Objects;
  * Contain the customer's personal information, contact details, login credentials and postal {@link Address}.
  * Associate customer's with their {@link Order}.
  */
-public class Client {
+public class Client implements UserDetails {
     private String email;
     private String password;
     private String firstname;
@@ -24,6 +30,8 @@ public class Client {
         setPhone(phone);
         setAddress(address);
     }
+
+    public Client() {}
 
     public String getEmail() {
         return email;
@@ -119,5 +127,15 @@ public class Client {
     @Override
     public int hashCode() {
         return Objects.hash(email);
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_USER"));
+    }
+
+    @Override
+    public String getUsername() {
+        return email;
     }
 }

@@ -17,6 +17,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class WebSecurityConfiguration {
     public static final String ROOT_URL = "/";
     public static final String LOGIN_PAGE_URL = "/login";
+    public static final String REGISTER_PAGE_URL = "/register";
     public static final String LOGOUT_URL = "/logout";
     public static final String[] PUBLIC_URLS = {
             "/css/**",
@@ -32,10 +33,9 @@ public class WebSecurityConfiguration {
             "/accessories/**",
             "/cart",
             "/cart/**",
-            "/register",
+            REGISTER_PAGE_URL,
             LOGIN_PAGE_URL,
     };
-
     public static final String[] ADMIN_URLS = {};
     public static final String[] AUTHENTICATED_USER_URLS = {
             "/account/**",
