@@ -76,3 +76,10 @@ VALUES ('JERSEY-001', 'Element Short Sleeve', 550.00, 'clothes', 'Shimano'),
        ('GPS-001', 'Bryton Rider S800T', 500.00, 'accessories', 'Bryton'),
        ('LIGHT-001', 'Core Kinetic NW100RC', 65.00, 'accessories', 'Cateye'),
        ('RACK-001', 'Thule EasyFold XT', 1300.00, 'accessories', 'Thule');
+
+INSERT INTO Country (name)
+VALUES ('Belgique'),
+       ('France'),
+       ('Luxembourg'),
+       ('Pays-Bas'),
+       ('Allemagne');
