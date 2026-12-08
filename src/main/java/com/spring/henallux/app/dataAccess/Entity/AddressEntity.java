@@ -13,13 +13,13 @@ public class AddressEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Column(name = "streetName", nullable = false, length = 255)
+    @Column(name = "streetname", nullable = false, length = 255)
     private String streetName;
 
-    @Column(name = "streetNumber", nullable = false)
+    @Column(name = "streetnumber", nullable = false)
     private Integer streetNumber;
 
-    @Column(name = "boxNumber", length = 10)
+    @Column(name = "boxnumber", length = 10)
     private String boxNumber;
 
     @ManyToOne

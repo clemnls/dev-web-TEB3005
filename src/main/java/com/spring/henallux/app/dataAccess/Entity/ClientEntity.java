@@ -26,7 +26,7 @@ public class ClientEntity {
     private String phone;
 
     @ManyToOne
-    @JoinColumn(name = "addressId", nullable = false)
+    @JoinColumn(name = "addressid", nullable = false)
     private AddressEntity address;
 
     public ClientEntity() {}

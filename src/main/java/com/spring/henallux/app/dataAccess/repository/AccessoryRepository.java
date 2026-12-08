@@ -4,10 +4,12 @@ import com.spring.henallux.app.dataAccess.entity.AccessoryEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+@Repository
 public interface AccessoryRepository extends JpaRepository<AccessoryEntity, String> {
     @Query("select distinct m.type from AccessoryEntity m order by m.type asc")
     List<String> findAllTypes();
