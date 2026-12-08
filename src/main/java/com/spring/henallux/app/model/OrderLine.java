@@ -19,6 +19,10 @@ public class OrderLine {
         setUnitPrice(unitPrice);
     }
 
+    public OrderLine(CartItem cartItem) {
+        this(cartItem.getProduct(), cartItem.getQuantity(), cartItem.getUnitPrice());
+    }
+
     public Product getProduct() {
         return product;
     }
