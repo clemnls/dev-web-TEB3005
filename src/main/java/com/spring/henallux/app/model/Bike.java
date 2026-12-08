@@ -21,7 +21,8 @@ public class Bike implements Product {
     private Decoration decoration;
     private List<PieceQuantity> pieces;
 
-    public Bike(String ref, Model modelRef, BigDecimal price, boolean isNew, boolean isForChildren, boolean isInStock, String certification)  {
+    // TODO: check pieces does not complicate the creation of the object because of the dependencies with other objects.
+    public Bike(String ref, Model modelRef, BigDecimal price, boolean isNew, boolean isForChildren, boolean isInStock, String certification, List<PieceQuantity> pieces)  {
         setRef(ref);
         setModelRef(modelRef);
         setPrice(price);
@@ -29,7 +30,8 @@ public class Bike implements Product {
         setIsForChildren(isForChildren);
         setIsInStock(isInStock);
         setCertification(certification);
-        pieces = new ArrayList<>();
+        this.pieces = new ArrayList<>();
+        setPieces(pieces);
     }
 
     public String getRef() {
