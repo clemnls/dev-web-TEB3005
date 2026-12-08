@@ -13,10 +13,10 @@
 
 | Méthode | Route          | Rôle                              | Avancement |
 |---------|----------------|-----------------------------------|------------|
-| GET     | `/cart`        | Contenu du panier + total         ||
-| POST    | `/cart/add`    | Ajouter un produit au panier      ||
-| POST    | `/cart/update` | Modifier la quantité d'un article ||
-| POST    | `/cart/remove` | Supprimer un article              ||
+| GET     | `/cart`        | Contenu du panier + total         || 🔄️
+| POST    | `/cart/add`    | Ajouter un produit au panier      || 🔄️
+| POST    | `/cart/update` | Modifier la quantité d'un article || 🔄️
+| POST    | `/cart/remove` | Supprimer un article              || 🔄️
 
 ## Authentification et compte
 
