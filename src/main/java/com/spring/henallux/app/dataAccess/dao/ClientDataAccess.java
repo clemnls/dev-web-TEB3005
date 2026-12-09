@@ -6,4 +6,6 @@ public interface ClientDataAccess {
     boolean existsByEmail(String email);
     Client findByEmail(String email);
     void save(Client client);
+    void update(Client client);
+    void updatePassword(String email, String encodedPassword);
 }

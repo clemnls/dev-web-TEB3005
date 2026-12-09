@@ -1,18 +1,14 @@
 package com.spring.henallux.app.dataAccess.dao;
 
-import com.spring.henallux.app.dataAccess.entity.CountryEntity;
-import com.spring.henallux.app.dataAccess.entity.LocalityEntity;
 import com.spring.henallux.app.dataAccess.entity.AddressEntity;
 import com.spring.henallux.app.dataAccess.entity.ClientEntity;
+import com.spring.henallux.app.dataAccess.entity.LocalityEntity;
 import com.spring.henallux.app.dataAccess.repository.AddressRepository;
 import com.spring.henallux.app.dataAccess.repository.ClientRepository;
-import com.spring.henallux.app.dataAccess.repository.CountryRepository;
-import com.spring.henallux.app.dataAccess.repository.LocalityRepository;
 import com.spring.henallux.app.dataAccess.util.ClientMapper;
-import com.spring.henallux.app.exception.CountryNotFoundException;
-import com.spring.henallux.app.model.Client;
+import com.spring.henallux.app.exception.UserNotFoundException;
 import com.spring.henallux.app.model.Address;
-import com.spring.henallux.app.model.Locality;
+import com.spring.henallux.app.model.Client;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -20,16 +16,16 @@ public class ClientDAO implements ClientDataAccess {
 
     private final ClientRepository clientRepository;
     private final AddressRepository addressRepository;
-    private final LocalityRepository localityRepository;
-    private final CountryRepository countryRepository;
+    private final LocalityDataAccess localityDataAccess;
     private final ClientMapper mapper;
 
-    public ClientDAO(ClientRepository clientRepository, AddressRepository addressRepository, LocalityRepository localityRepository,
-                     CountryRepository countryRepository, ClientMapper mapper) {
+    public ClientDAO(ClientRepository clientRepository,
+                     AddressRepository addressRepository,
+                     LocalityDataAccess localityDataAccess,
+                     ClientMapper mapper) {
         this.clientRepository = clientRepository;
         this.addressRepository = addressRepository;
-        this.localityRepository = localityRepository;
-        this.countryRepository = countryRepository;
+        this.localityDataAccess = localityDataAccess;
         this.mapper = mapper;
     }
 
@@ -51,21 +47,7 @@ public class ClientDAO implements ClientDataAccess {
     public void save(Client client) {
 
         Address address = client.getAddress();
-        Locality locality = address.getLocality();
-        String countryName = locality.getCountry().getName();
-
-        CountryEntity countryEntity = countryRepository.findByName(countryName);
-        if (countryEntity == null) {
-            throw new CountryNotFoundException(countryName);
-        }
-
-        LocalityEntity localityEntity = localityRepository.findByPostalCodeAndNameAndCountryName(
-                locality.getPostalCode(), locality.getName(), countryName);
-        if (localityEntity == null) {
-            localityEntity = new LocalityEntity(
-                    locality.getPostalCode(), locality.getName(), countryEntity);
-            localityEntity = localityRepository.save(localityEntity);
-        }
+        LocalityEntity localityEntity = localityDataAccess.findOrCreate(address.getLocality());
 
         AddressEntity addressEntity = new AddressEntity(
                 address.getStreetName(),
@@ -86,5 +68,34 @@ public class ClientDAO implements ClientDataAccess {
         );
 
         clientRepository.save(clientEntity);
+    }
+
+    @Override
+    public void update(Client client) {
+        ClientEntity entity = clientRepository.findByEmail(client.getEmail());
+        if (entity != null) {
+            Address address = client.getAddress();
+            AddressEntity addressEntity = entity.getAddress();
+            addressEntity.setStreetName(address.getStreetName());
+            addressEntity.setStreetNumber(address.getStreetNumber());
+            addressEntity.setBoxNumber(address.getBoxNumber());
+            addressEntity.setLocality(localityDataAccess.findOrCreate(address.getLocality()));
+            addressRepository.save(addressEntity);
+
+            entity.setFirstname(client.getFirstname());
+            entity.setLastname(client.getLastname());
+            entity.setPhone(client.getPhone());
+            clientRepository.save(entity);
+        }
+    }
+
+    @Override
+    public void updatePassword(String email, String encodedPassword) {
+        ClientEntity entity = clientRepository.findById(email).orElse(null);
+        if (entity == null) {
+            throw new UserNotFoundException(email);
+        }
+        entity.setPassword(encodedPassword);
+        clientRepository.save(entity);
     }
 }

@@ -2,12 +2,13 @@
 package com.spring.henallux.app.service;
 
 import com.spring.henallux.app.dataAccess.dao.ClientDataAccess;
+import com.spring.henallux.app.dataAccess.entity.ClientEntity;
+import com.spring.henallux.app.dataAccess.repository.ClientRepository;
+import com.spring.henallux.app.dataAccess.util.ClientMapper;
 import com.spring.henallux.app.exception.EmailAlreadyUsedException;
-import com.spring.henallux.app.model.Address;
-import com.spring.henallux.app.model.Client;
-import com.spring.henallux.app.model.Country;
-import com.spring.henallux.app.model.Locality;
-import com.spring.henallux.app.model.RegisterForm;
+import com.spring.henallux.app.exception.InvalidPasswordException;
+import com.spring.henallux.app.exception.UserNotFoundException;
+import com.spring.henallux.app.model.*;
 import jakarta.transaction.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -23,6 +24,19 @@ public class ClientService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    private Address buildAddress(AccountForm form) {
+        Locality locality = new Locality(
+                form.getPostalCode().trim(),
+                form.getCity().trim(),
+                new Country(form.getCountry().trim()));
+
+        return new Address(
+                form.getStreetName().trim(),
+                form.getStreetNumber(),
+                blankToNull(form.getBoxNumber()),
+                locality);
+    }
+
     @Transactional
     public void register(RegisterForm form) {
         String email = form.getEmail().trim().toLowerCase();
@@ -31,29 +45,29 @@ public class ClientService {
             throw new EmailAlreadyUsedException(email);
         }
 
-        Locality locality = new Locality(
-                form.getPostalCode().trim(),
-                form.getCity().trim(),
-                new Country(form.getCountry().trim())
-        );
-
-        Address address = new Address(
-                form.getStreetName().trim(),
-                form.getStreetNumber(),
-                blankToNull(form.getBoxNumber()),
-                locality
-        );
-
         Client client = new Client(
                 email,
                 passwordEncoder.encode(form.getPassword()),
                 form.getFirstname().trim(),
                 form.getLastname().trim(),
                 form.getPhone().trim(),
-                address
-        );
+                buildAddress(form));
 
         clientDataAccess.save(client);
+    }
+    @Transactional
+    public void update(String email, AccountForm form) {
+        Client client = clientDataAccess.findByEmail(email.trim().toLowerCase());
+        if (client == null) {
+            throw new IllegalStateException("Client not found");
+        }
+
+        client.setFirstname(form.getFirstname().trim());
+        client.setLastname(form.getLastname().trim());
+        client.setPhone(form.getPhone().trim());
+        client.setAddress(buildAddress(form));
+
+        clientDataAccess.update(client);
     }
 
     public Client findByEmail(String email) {
@@ -71,5 +85,20 @@ public class ClientService {
             return null;
         }
         return value.trim();
+    }
+
+    public void changePassword(String email, String current, String newPassword) {
+        String normalizedEmail = email.trim().toLowerCase();
+
+        Client client = clientDataAccess.findByEmail(normalizedEmail);
+        if (client == null) {
+            throw new UserNotFoundException(normalizedEmail);
+        }
+
+        if (!passwordEncoder.matches(current, client.getPassword())) {
+            throw new InvalidPasswordException();
+        }
+
+        clientDataAccess.updatePassword(normalizedEmail, passwordEncoder.encode(newPassword));
     }
 }
