@@ -73,4 +73,27 @@ public class AccountController {
         return "redirect:/account?updated";
     }
 
+    @GetMapping("/password")
+    public String passwordForm(Model model) {
+        model.addAttribute("passwordForm", new PasswordForm());
+        return "account-password";
+    }
+
+    @PostMapping("/password")
+    public String changePassword(@Valid @ModelAttribute("passwordForm") PasswordForm form,
+                                 BindingResult result, Authentication authentication) {
+        if (result.hasErrors()) {
+            return "account-password";
+        }
+        String email = authentication.getName();
+        try {
+            clientService.changePassword(email, form.getCurrentPassword(), form.getNewPassword());
+        } catch (UserNotFoundException e) {
+            return "redirect:/login";
+        } catch (InvalidPasswordException e) {
+            result.rejectValue("currentPassword", "password.current.wrong");
+            return "account-password";
+        }
+        return "redirect:/account/password?changed";
+    }
 }
