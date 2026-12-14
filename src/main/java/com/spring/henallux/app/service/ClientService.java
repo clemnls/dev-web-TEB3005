@@ -27,7 +27,7 @@ public class ClientService {
     private Address buildAddress(AccountForm form) {
         Locality locality = new Locality(
                 form.getPostalCode().trim(),
-                form.getCity().trim(),
+                form.getLocality().trim(),
                 new Country(form.getCountry().trim()));
 
         return new Address(
