@@ -119,14 +119,35 @@
 <a th:fragment="btn-shop" class="shopBtn" th:href="@{/catalog(lang=${#locale.language})}" th:text="#{home.btn.shop}">Shop
     Now</a>
 
-<nav th:fragment="account-nav">
-    <a th:href="@{/account}" th:text="#{account.menu.profile}">My profile</a>
-    <a th:href="@{/orders}" th:text="#{account.menu.orders}">My orders</a>
-    <a th:href="@{/account/password}" th:text="#{account.menu.security}">Security</a>
-    <form th:action="@{/logout}" method="post">
-        <button type="submit" class="btn btn-primary" th:text="#{nav.logout}">Log out</button>
+
+<nav th:fragment="account-nav" class="account-nav">
+
+    <a th:href="@{/account}"
+       th:classappend="${currentPage == 'profile'} ? 'active' : ''"
+       th:text="#{account.menu.profile}">
+        My profile
+    </a>
+
+    <a th:href="@{/account/orders}"
+       th:classappend="${currentPage == 'orders'} ? 'active' : ''"
+       th:text="#{account.menu.orders}">
+        My orders
+    </a>
+
+    <a th:href="@{/account/password}"
+       th:classappend="${currentPage == 'password'} ? 'active' : ''"
+       th:text="#{account.menu.security}">
+        Password
+    </a>
+
+    <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="logout" th:text="#{nav.logout}">
+            Log out
+        </button>
     </form>
+
 </nav>
+
 
 </body>
 </html>
