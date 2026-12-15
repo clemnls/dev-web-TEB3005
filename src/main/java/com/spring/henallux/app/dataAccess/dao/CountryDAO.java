@@ -1,28 +1,28 @@
 package com.spring.henallux.app.dataAccess.dao;
 
-import com.spring.henallux.app.dataAccess.entity.CountryEntity;
+import com.spring.henallux.app.dataAccess.repository.CountryRepository;
 import com.spring.henallux.app.dataAccess.util.CountryMapper;
 import com.spring.henallux.app.model.Country;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Repository
-public class CountryDAO {
-    private final CountryDataAccess countryDataAccess;
+public class CountryDAO implements CountryDataAccess {
+    private final CountryRepository countryRepository;
     private final CountryMapper countryMapper;
 
-    public CountryDAO(CountryDataAccess countryDataAccess, CountryMapper countryMapper) {
-        this.countryDataAccess = countryDataAccess;
+    @Autowired
+    public CountryDAO(CountryRepository countryRepository, CountryMapper countryMapper) {
+        this.countryRepository = countryRepository;
         this.countryMapper = countryMapper;
     }
 
+    @Override
     public List<Country> findAll() {
-        List<Country> countries = new ArrayList<>();
-        for (CountryEntity entity : countryDataAccess.findAllByOrderByNameAsc()) {
-            countries.add(countryMapper.countryEntityToCountry(entity));
-        }
-        return countries;
+        return countryRepository.findAllByOrderByNameAsc().stream()
+                .map(countryMapper::countryEntityToCountry)
+                .toList();
     }
 }
