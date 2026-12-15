@@ -38,7 +38,7 @@ public class AccountForm {
 
     @NotBlank(message = "{register.city.required}")
     @Size(max = 128, message = "{register.size.max}")
-    private String city;
+    private String locality;
 
     @NotBlank(message = "{register.country.required}")
     @Size(max = 100, message = "{register.size.max}")
@@ -56,7 +56,7 @@ public class AccountForm {
         this.streetNumber = streetNumber;
         this.boxNumber = boxNumber;
         this.postalCode = postalCode;
-        this.city = city;
+        this.locality = city;
         this.country = country;
     }
 
@@ -116,12 +116,12 @@ public class AccountForm {
         this.postalCode = postalCode;
     }
 
-    public String getCity() {
-        return city;
+    public String getLocality() {
+        return locality;
     }
 
-    public void setCity(String city) {
-        this.city = city;
+    public void setLocality(String city) {
+        this.locality = city;
     }
 
     public String getCountry() {

@@ -5,10 +5,11 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="#{login.title}">Login</title>
+    <link rel="stylesheet" th:href="@{/css/account.css}">
 </head>
 
 <body>
-<main layout:fragment="main-content">
+<main layout:fragment="main-content" class="form-container">
 
     <h2 th:text="#{login.title}">Connexion</h2>
 
@@ -27,14 +28,14 @@
                    autocomplete="current-password" required>
         </div>
 
-        <div>
-            <p th:if="${param.error}" th:text="#{login.error}">
+        <div class="login-messages">
+            <p class="error" th:if="${param.error}" th:text="#{login.error}">
                 Invalid email or password.
             </p>
-            <p th:if="${param.logout}" th:text="#{login.logout}">
+            <p class="logout" th:if="${param.logout}" th:text="#{login.logout}">
                 You have been logged out.
             </p>
-            <p th:if="${param.registered}" th:text="#{login.registered}">
+            <p class="success" th:if="${param.registered}" th:text="#{login.registered}">
                 Account created, you can now log in.
             </p>
         </div>

@@ -37,6 +37,8 @@ public class AccountController {
     public String get(Authentication authentication, Model model) {
         Client client = clientService.findByEmail(authentication.getName());
 
+        model.addAttribute("currentPage", "profile");
+
         AccountForm form = new AccountForm(client.getFirstname(), client.getLastname(), client.getPhone(),
                 client.getAddress().getStreetName(), client.getAddress().getStreetNumber(),
                 client.getAddress().getBoxNumber(), client.getAddress().getLocality().getPostalCode(),
@@ -76,12 +78,17 @@ public class AccountController {
     @GetMapping("/password")
     public String passwordForm(Model model) {
         model.addAttribute("passwordForm", new PasswordForm());
+        model.addAttribute("currentPage", "password");
         return "account-password";
     }
 
     @PostMapping("/password")
     public String changePassword(@Valid @ModelAttribute("passwordForm") PasswordForm form,
-                                 BindingResult result, Authentication authentication) {
+                                 BindingResult result, Authentication authentication,
+                                 Model model) {
+
+        model.addAttribute("currentPage", "password");
+
         if (result.hasErrors()) {
             return "account-password";
         }
@@ -94,6 +101,6 @@ public class AccountController {
             result.rejectValue("currentPassword", "password.current.wrong");
             return "account-password";
         }
-        return "redirect:/account/password?changed";
+        return "redirect:/account?changed";
     }
 }

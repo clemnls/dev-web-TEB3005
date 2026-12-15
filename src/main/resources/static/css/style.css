@@ -43,6 +43,6 @@ h1, h2, h3 {
 }
 
 .container {
-    width: min(1312px, 100% - 2 * 100px);
+    width: calc(100% - 200px);
     margin-inline: auto
 }
