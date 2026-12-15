@@ -53,7 +53,7 @@ public class OrderService {
     public void addLineToOrder(int orderId, OrderLine orderLine) {
         Product product = orderLine.getProduct();
         if (product instanceof Bike) {
-            orderDataAccess.addBikeToOrder(orderId, (Bike) product, orderLine.getQuantity());
+            orderDataAccess.addBikeToOrder(orderId, (Bike) product);
         } else if (product instanceof Cart) {
             orderDataAccess.addAccessoryToOrder(orderId, (Accessory)  product, orderLine.getQuantity());
         }
@@ -68,7 +68,7 @@ public class OrderService {
             orderDataAccess.updateOrder(orderId, orderLine, newOrderLine.getQuantity());
     }
 
-    public boolean deleteOrder(int orderId) {
-        return orderDataAccess.deleteOrderById(orderId);
+    public void deleteOrder(int orderId) {
+        orderDataAccess.deleteOrderById(orderId);
     }
 }

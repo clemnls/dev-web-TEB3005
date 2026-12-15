@@ -1,5 +1,7 @@
 package com.spring.henallux.app.dataAccess.dao;
 
+import com.spring.henallux.app.dataAccess.entity.ClientEntity;
+import com.spring.henallux.app.dataAccess.entity.OrderEntity;
 import com.spring.henallux.app.model.*;
 
 import com.spring.henallux.app.dataAccess.repository.OrderRepository;
@@ -7,17 +9,23 @@ import com.spring.henallux.app.dataAccess.util.OrderMapper;
 
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 @Repository
 public class OrderDAO implements OrderDataAccess {
 
+    private final BikeDAO bikeDAO;
+    private final AccessoryDAO accessoryDAO;
     private final OrderRepository orderRepository;
     private final OrderMapper mapper;
 
-    public OrderDAO(OrderRepository orderRepository, OrderMapper mapper) {
+    public OrderDAO(OrderRepository orderRepository, OrderMapper mapper,  BikeDAO bikeDAO, AccessoryDAO accessoryDAO) {
         this.orderRepository = orderRepository;
         this.mapper = mapper;
+        this.bikeDAO = bikeDAO;
+        this.accessoryDAO = accessoryDAO;
     }
 
     /**
@@ -72,7 +80,22 @@ public class OrderDAO implements OrderDataAccess {
      */
     @Override
     public Order createOrder(Client user, List<OrderLine> orderLines) {
-        return null;
+        BigDecimal totalPrice = BigDecimal.ZERO;
+        for (OrderLine line: orderLines) {
+            totalPrice = totalPrice.add(line.getProduct().getPrice());
+        }
+        ClientEntity clientEntity = new ClientEntity(user);
+        Order newOrder = mapper.orderEntityToOrder(orderRepository.save(new OrderEntity(LocalDate.now(), totalPrice, clientEntity)));
+
+        for  (OrderLine line: orderLines) {
+            if (line.getProduct() instanceof Bike) {
+                bikeDAO.create((Bike) line.getProduct());
+            } else if (line.getProduct() instanceof Accessory) {
+                accessoryDAO.create((Accessory) line.getProduct());
+            }
+        }
+
+        return newOrder;
     }
 
     /**
@@ -84,7 +107,8 @@ public class OrderDAO implements OrderDataAccess {
      */
     @Override
     public void updateOrder(int orderId, OrderLine orderLine, int newQuantity) {
-
+        if (orderLine.getProduct() instanceof Accessory)
+            orderRepository.upsertAccessoryOrder(orderId, orderLine.getProduct().getRef(), newQuantity);
     }
 
     /**
@@ -92,11 +116,10 @@ public class OrderDAO implements OrderDataAccess {
      *
      * @param orderId  order to which the bike should be added
      * @param bike     bike to add
-     * @param quantity specific for the bike in the specific order
      */
     @Override
-    public void addBikeToOrder(int orderId, Bike bike, int quantity) {
-
+    public void addBikeToOrder(int orderId, Bike bike) {
+        bikeDAO.addToOrder(bike, orderId);
     }
 
     /**
@@ -104,21 +127,20 @@ public class OrderDAO implements OrderDataAccess {
      *
      * @param orderId   order to which the accessory should be added
      * @param accessory accessory to add
-     * @param quantity  quantity of the accessory to add
+     * @param quantity
      */
     @Override
-    public void addAccessoryToOrder(int orderId, Accessory accessory, Integer quantity) {
-
+    public void addAccessoryToOrder(int orderId, Accessory accessory, int quantity) {
+        orderRepository.upsertAccessoryOrder(orderId, accessory.getRef(), quantity);
     }
 
     /**
      * Delete the given order
      *
      * @param orderId order to delete
-     * @return true if delete is effective.
      */
     @Override
-    public boolean deleteOrderById(int orderId) {
-        return false;
+    public void deleteOrderById(int orderId) {
+        orderRepository.delete(orderRepository.findOrderById(orderId));
     }
 }

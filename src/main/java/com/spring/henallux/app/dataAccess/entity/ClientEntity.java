@@ -1,5 +1,6 @@
 package com.spring.henallux.app.dataAccess.entity;
 
+import com.spring.henallux.app.model.Client;
 import jakarta.persistence.*;
 
 /**
@@ -39,6 +40,10 @@ public class ClientEntity {
         this.lastname = lastname;
         this.phone = phone;
         this.address = address;
+    }
+
+    public ClientEntity(Client  client) {
+        this(client.getEmail(), client.getPassword(), client.getFirstname(), client.getLastname(), client.getPhone(), new AddressEntity(client.getAddress()));
     }
 
     public String getEmail() {

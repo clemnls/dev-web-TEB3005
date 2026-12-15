@@ -56,23 +56,23 @@ public interface OrderDataAccess {
      * Add a bike to a given order
      * @param orderId order to which the bike should be added
      * @param bike bike to add
-     * @param quantity specific for the bike in the specific order
      */
-    void addBikeToOrder(int orderId, Bike  bike, int quantity);
+    void addBikeToOrder(int orderId, Bike  bike);
 
     /**
      * Add an accessory to a given order
-     * @param orderId order to which the accessory should be added
+     *
+     * @param orderId   order to which the accessory should be added
      * @param accessory accessory to add
-     * @param quantity quantity of the accessory to add
+     * @param quantity
      */
-    void addAccessoryToOrder(int orderId, Accessory accessory, Integer quantity);
+    void addAccessoryToOrder(int orderId, Accessory accessory, int quantity);
 
     // DELETE methods
     /**
      * Delete the given order
+     *
      * @param orderId order to delete
-     * @return true if delete is effective.
      */
-    boolean deleteOrderById(int orderId);
+    void deleteOrderById(int orderId);
 }

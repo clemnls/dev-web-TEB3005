@@ -41,4 +41,8 @@ public class BikeDAO implements BikeDataAccess {
     public void create(Bike bike) {
         bikeRepository.save(mapper.bikeToBikeEntity(bike));
     }
+
+    public void addToOrder(Bike bike, int orderId) {
+        bikeRepository.updateOrder(bike.getRef(), orderId);
+    }
 }

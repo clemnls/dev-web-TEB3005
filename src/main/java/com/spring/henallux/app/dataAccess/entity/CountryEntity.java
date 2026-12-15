@@ -1,5 +1,6 @@
 package com.spring.henallux.app.dataAccess.entity;
 
+import com.spring.henallux.app.model.Country;
 import jakarta.persistence.*;
 
 /**
@@ -17,6 +18,10 @@ public class CountryEntity {
 
     public CountryEntity(String name) {
         this.name = name;
+    }
+
+    public CountryEntity(Country country) {
+        this(country.getName());
     }
 
     public String getName() {
