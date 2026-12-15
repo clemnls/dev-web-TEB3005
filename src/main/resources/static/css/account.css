@@ -1,0 +1,162 @@
+.form-container {
+    width: calc(100% - 100px);
+    margin: 40px auto;
+    padding: 40px;
+    background: var(--white);
+    border-radius: 10px;
+}
+.form-container form > p {
+    margin-top: 20px;
+}
+
+.form-container form > p > a {
+    font-weight: bold;
+}
+
+.register-container,
+.account-container {
+    max-width: 900px;
+    padding: 45px 50px;
+}
+
+.account-page {
+    padding: 60px 20px 100px;
+}
+
+.account-title {
+    margin-bottom: 35px;
+    text-align: center;
+    font-size: 36px;
+}
+
+.form-container h2 {
+    margin-bottom: 35px;
+    font-size: 32px;
+    text-align: center;
+}
+
+.form-section {
+    margin: 35px 0;
+    padding-bottom: 12px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-container label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.form-container input,
+.form-container select {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid var(--grey);
+    border-radius: 8px;
+    background: white;
+    color: var(--black);
+}
+
+.form-container input::placeholder {
+    color: var(--grey);
+}
+
+.form-container select {
+    cursor: pointer;
+}
+
+.form-container input[readonly] {
+    background: #ededed;
+    color: var(--grey);
+    cursor: not-allowed;
+}
+
+.error{
+    color: #b33a3a;
+    font-size: 13px;
+    display: block;
+    margin-top: 6px;
+}
+
+.login-messages p {
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.login-messages .logout {
+    color: var(--grey);
+}
+
+.login-messages .success {
+    color: #43583d;
+}
+
+.form-container button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    border: none;
+    border-radius: 15px;
+    background: var(--black);
+    color: var(--white);
+    font-weight: bolder;
+    cursor: pointer;
+}
+
+.form-container button:hover {
+    background: var(--olive);
+    color: var(--black);
+}
+
+.account-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    padding: 18px 25px;
+}
+
+.account-nav a {
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    color: var(--grey);
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.account-nav a:hover,
+.account-nav a.active {
+    border-color: var(--olive);
+    color: var(--black);
+}
+
+.account-nav .logout-form {
+    margin-left: auto;
+}
+
+.account-nav .logout {
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: transparent;
+    color: var(--black);
+    font-weight: bold;
+}
+
+.account-nav .logout:hover {
+    border-color: var(--black);
+    background: var(--black);
+    color: var(--white);
+    cursor: pointer;
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{register.title}">Sign up</title>
+    <link rel="stylesheet" th:href="@{/css/account.css}">
+</head>
+
+<body>
+
+<main layout:fragment="main-content" class="form-container register-container">
+
+    <h2 th:text="#{register.title}">Create Account</h2>
+
+    <form th:action="@{/register}" th:object="${registerForm}" method="post">
+
+        <h5 class="form-section" th:text="#{register.section.identity}">Identity</h5>
+
+        <div class="form-grid">
+            <div class="form-field">
+                <label for="firstname" th:text="#{register.firstname}">First name</label>
+                <input type="text" id="firstname" th:field="*{firstname}"
+                       maxlength="100" th:placeholder="#{register.firstname.placeholder}">
+                <div class="error" th:if="${#fields.hasErrors('firstname')}" th:errors="*{firstname}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="lastname" th:text="#{register.lastname}">Last name</label>
+                <input type="text" id="lastname" th:field="*{lastname}"
+                       maxlength="100" th:placeholder="#{register.lastname.placeholder}">
+                <div class="error" th:if="${#fields.hasErrors('lastname')}" th:errors="*{lastname}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="email" th:text="#{register.email}">Email</label>
+                <input type="email" id="email" th:field="*{email}"
+                       maxlength="255" placeholder="example@email.com">
+                <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="phone" th:text="#{register.phone}">Phone</label>
+                <input type="tel" id="phone" th:field="*{phone}"
+                       maxlength="20" placeholder="+32 470 12 34 56">
+                <div class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+            </div>
+        </div>
+
+        <h5 class="form-section" th:text="#{register.section.security}">Security</h5>
+
+        <div class="form-grid">
+            <div class="form-field">
+                <label for="password" th:text="#{register.password}">Password</label>
+                <input type="password" id="password" th:field="*{password}"
+                       maxlength="128" th:placeholder="#{register.password.placeholder}">
+                <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="confirmPassword" th:text="#{register.confirm}">Confirm password</label>
+                <input type="password" id="confirmPassword" th:field="*{confirmPassword}"
+                       maxlength="128" th:placeholder="#{register.confirm.placeholder}">
+                <div class="error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+                <div class="error" th:if="${#fields.hasErrors('passwordConfirmed')}"
+                     th:errors="*{passwordConfirmed}"></div>
+            </div>
+        </div>
+
+        <h5 class="form-section" th:text="#{register.section.address}">Address</h5>
+
+        <div class="form-grid">
+            <div class="form-field">
+                <label for="streetName" th:text="#{register.street}">Street</label>
+                <input type="text" id="streetName" th:field="*{streetName}"
+                       maxlength="255" th:placeholder="#{register.street.placeholder}">
+                <div class="error" th:if="${#fields.hasErrors('streetName')}" th:errors="*{streetName}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="streetNumber" th:text="#{register.streetNumber}">Street number</label>
+                <input type="number" id="streetNumber" th:field="*{streetNumber}"
+                       min="1" th:placeholder="#{register.streetNumber.placeholder}">
+                <div class="error" th:if="${#fields.hasErrors('streetNumber')}" th:errors="*{streetNumber}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="boxNumber">
+                    <span th:text="#{register.boxNumber}">Box number</span>
+                    <small th:text="#{register.optional}">(optional)</small>
+                </label>
+                <input type="text" id="boxNumber" th:field="*{boxNumber}"
+                       maxlength="10" th:placeholder="#{register.boxNumber.placeholder}">
+                <div class="error" th:if="${#fields.hasErrors('boxNumber')}" th:errors="*{boxNumber}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="postalCode" th:text="#{register.postalCode}">Postal code</label>
+                <input type="text" id="postalCode" th:field="*{postalCode}"
+                       maxlength="10" placeholder="5000">
+                <div class="error" th:if="${#fields.hasErrors('postalCode')}" th:errors="*{postalCode}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="city" th:text="#{register.city}">Locality</label>
+                <input type="text" id="city" th:field="*{locality}"
+                       th:placeholder="#{register.city.placeholder}">
+                <div class="error" th:if="${#fields.hasErrors('locality')}" th:errors="*{locality}"></div>
+            </div>
+
+            <div class="form-field">
+                <label for="country" th:text="#{register.country}">Country</label>
+                <select id="country" th:field="*{country}">
+                    <option th:each="country : ${countries}"
+                            th:value="${country.name}"
+                            th:text="${country.name}">
+                    </option>
+                </select>
+                <div class="error" th:if="${#fields.hasErrors('country')}" th:errors="*{country}"></div>
+            </div>
+        </div>
+
+        <div class="error global-error" th:if="${#fields.hasGlobalErrors()}">
+            <p th:each="err : ${#fields.globalErrors()}" th:text="${err}"></p>
+        </div>
+
+        <button type="submit" th:text="#{register.submit}">
+            Create account
+        </button>
+
+        <p class="form-footer">
+            <span th:text="#{register.haveAccount}">Already have an account?</span>
+            <a th:href="@{/login}" th:text="#{login.title}">Log in</a>
+        </p>
+
+    </form>
+</main>
+</body>
+</html>

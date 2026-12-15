@@ -31,22 +31,22 @@ public class AccessoryDAO implements AccessoryDataAccess{
 
     @Override
     public List<Accessory> findRandom6(){
-        return mapper.accessoryEntityListToAccessory(accessoryRepository.findRandom6());
+        return mapper.accessoryEntitiesToAccessories(accessoryRepository.findRandom6());
     }
 
     @Override
     public List<Accessory> findTop3ByType(String type) {
-        return mapper.accessoryEntityListToAccessory(accessoryRepository.findTop3ByTypeOrderByNameAsc(type));
+        return mapper.accessoryEntitiesToAccessories(accessoryRepository.findTop3ByTypeOrderByNameAsc(type));
     }
 
     @Override
     public List<Accessory> findAllByType(String type) {
-        return mapper.accessoryEntityListToAccessory(accessoryRepository.findByTypeOrderByNameAsc(type));
+        return mapper.accessoryEntitiesToAccessories(accessoryRepository.findByTypeOrderByNameAsc(type));
     }
 
     @Override
     public List<Accessory> search(String type, BigDecimal maxPrice, String search) {
-        return mapper.accessoryEntityListToAccessory(
+        return mapper.accessoryEntitiesToAccessories(
                 accessoryRepository.search(type, maxPrice, search));
     }
 

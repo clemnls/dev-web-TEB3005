@@ -20,6 +20,8 @@ public class Address {
         setLocality(locality);
     }
 
+    public Address(){};
+
     public Address(String streetName, Integer streetNumber,
                    String boxNumber, String postalCode,
                    String name, Country country) {
