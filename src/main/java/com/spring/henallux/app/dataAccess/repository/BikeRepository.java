@@ -20,4 +20,11 @@ public interface BikeRepository extends JpaRepository<BikeEntity, BikeId> {
                 AND b.decoration IS NOT NULL
             """)
     List<String> findAllColorsByModelRef(@Param("modelRef") String modelRef);
+
+    @Query("""
+        SELECT DISTINCT b
+        FROM BikeEntity b
+        WHERE b.id = :bikeId
+    """)
+    BikeEntity findById(@Param("bikeId") String bikeId);
 }
