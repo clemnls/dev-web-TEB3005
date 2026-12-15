@@ -35,7 +35,8 @@ public class WebSecurityConfiguration {
             "/cart/**",
             REGISTER_PAGE_URL,
             LOGIN_PAGE_URL,
-            "/error"
+            "/error",
+            "/error/**"
     };
     public static final String[] ADMIN_URLS = {};
     public static final String[] AUTHENTICATED_USER_URLS = {
