@@ -6,7 +6,7 @@
 <head>
     <title th:text="${bikeModel.name}">Bike</title>
     <link rel="stylesheet" th:href="@{/css/detail.css}">
-    <script th:src="@{/script/script.js}"></script>
+    <script th:src="@{/script/script.js}" defer></script>
 </head>
 
 <body>
@@ -76,6 +76,7 @@
 
                         <div class="swatches">
                             <label class="swatch" th:each="color, iter : ${colors}">
+                                <input type="radio" name="color" th:value="${color}" th:title="${color}" th:checked="${iter.first}" required>
                                 <span th:style="|background-color: ${color};|"></span>
                             </label>
                         </div>
@@ -83,6 +84,9 @@
 
                     <div class="buy-row">
                         <div class="qty">
+                            <button type="button" class="qty-minus">−</button>
+                            <input id="quantity" type="number" name="quantity" value="1" min="1">
+                            <button type="button" class="qty-plus">+</button>
                         </div>
 
                         <button class="btn-add" type="submit" th:text="#{cart.addToCart}">Add to cart</button>
