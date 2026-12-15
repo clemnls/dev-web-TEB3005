@@ -42,6 +42,10 @@ public class CatalogController {
 
     @GetMapping("/catalog/{type}")
     public String catalogByType(@PathVariable String type) {
+        if (!modelService.getTypes().contains(type)) {
+            return "redirect:/catalog";
+        }
+
         return "redirect:/catalog/search?type=" + type;
     }
 
