@@ -26,4 +26,16 @@ public class BikeService {
     public List<String> findAllColorsByModelRef(String modelRef) {
         return bikeDataAccess.findAllColorsByModelRef(modelRef);
     }
+
+    public Bike findById(String id) {
+        return bikeDataAccess.findById(id);
+    }
+
+    public Bike findByRef(String id) {
+        return findById(id);
+    }
+
+    public boolean exist(String productId) {
+        return bikeDataAccess.findById(productId) != null;
+    }
 }

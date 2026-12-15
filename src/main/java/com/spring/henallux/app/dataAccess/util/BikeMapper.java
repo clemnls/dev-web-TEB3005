@@ -15,4 +15,8 @@ public interface BikeMapper {
     Bike bikeEntityToBike(BikeEntity entity);
 
     List<Bike> bikeEntitiesToBikes(List<BikeEntity> entities);
+
+    BikeEntity bikeToBikeEntity(Bike bikeEntity);
+
+    List<BikeEntity> bikeEntitiesToBikeEntities(List<Bike> entities);
 }

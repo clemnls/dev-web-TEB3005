@@ -31,4 +31,14 @@ public class BikeDAO implements BikeDataAccess {
     public List<String> findAllColorsByModelRef(String modelRef) {
         return bikeRepository.findAllColorsByModelRef(modelRef);
     }
+
+    @Override
+    public Bike findById(String id) {
+        return mapper.bikeEntityToBike(bikeRepository.findById(id));
+    }
+
+    @Override
+    public void create(Bike bike) {
+        bikeRepository.save(mapper.bikeToBikeEntity(bike));
+    }
 }
