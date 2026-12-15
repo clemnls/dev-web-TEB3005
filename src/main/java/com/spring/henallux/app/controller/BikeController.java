@@ -3,6 +3,7 @@ package com.spring.henallux.app.controller;
 import com.spring.henallux.app.model.Bike;
 import com.spring.henallux.app.model.Model;
 import com.spring.henallux.app.service.BikeService;
+import com.spring.henallux.app.service.ModelPieceService;
 import com.spring.henallux.app.service.ModelService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -19,13 +20,16 @@ public class BikeController {
 
     private final BikeService bikeService;
     private final ModelService modelService;
+    private final ModelPieceService modelPieceService;
 
     @Autowired
     public BikeController(
             BikeService bikeService,
-            ModelService modelService) {
+            ModelService modelService,
+            ModelPieceService modelPieceService) {
         this.bikeService = bikeService;
         this.modelService = modelService;
+        this.modelPieceService = modelPieceService;
     }
 
     @GetMapping("/models/{modelRef}")
@@ -47,6 +51,7 @@ public class BikeController {
         uiModel.addAttribute("bikes", bikes);
         uiModel.addAttribute("colors", bikeService.findAllColorsByModelRef(modelRef));
         uiModel.addAttribute("inStock", inStock);
+        uiModel.addAttribute("pieces", modelPieceService.findAllByModelRef(modelRef));
 
         return "bike-detail";
     }

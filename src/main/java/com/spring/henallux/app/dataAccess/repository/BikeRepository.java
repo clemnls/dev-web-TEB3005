@@ -11,7 +11,15 @@ import java.util.List;
 
 @Repository
 public interface BikeRepository extends JpaRepository<BikeEntity, BikeId> {
-    List<BikeEntity> findAllByModelRefAndIsInStockTrue(String modelRef);
+    @Query("""
+        SELECT DISTINCT b
+        FROM BikeEntity b
+        LEFT JOIN FETCH b.pieces bp
+        LEFT JOIN FETCH bp.piece
+        WHERE b.model.ref = :modelRef
+        AND b.isInStock = true
+        """)
+    List<BikeEntity> findAllByModelRefAndIsInStockTrue(@Param("modelRef") String modelRef);
 
     @Query("""
                 SELECT DISTINCT b.decoration.id.color
