@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+
+<head>
+  <title>403 - Access denied</title>
+  <link rel="stylesheet" th:href="@{/css/errorPage.css}">
+</head>
+
+<body>
+<main layout:fragment="main-content">
+
+  <div class="error-page">
+
+    <div class="error-content">
+
+      <h1 class="error-code">403</h1>
+
+      <h2>Whoa! Not so fast!</h2>
+
+      <p>
+        Looks like you're trying to access a restricted area.
+        You don't have permission to view this page.
+      </p>
+
+      <a th:href="@{/catalog}" class="error-button">
+        Back to the shop →
+      </a>
+
+      <p class="error-footer">
+        Keep riding. Never stop exploring.
+      </p>
+
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+
+<head>
+  <title>503 - Service Unavailable</title>
+  <link rel="stylesheet" th:href="@{/css/errorPage.css}">
+</head>
+
+<body>
+<main layout:fragment="main-content">
+
+  <div class="error-page">
+
+    <div class="error-content">
+
+      <h1 class="error-code">503</h1>
+
+      <h2>We'll be right back!</h2>
+
+      <p>
+        Our shop is taking a little break.
+        We're working on things behind the scenes.
+        Please come back in a moment.
+      </p>
+
+      <a th:href="@{/catalog}" class="error-button">
+        Try again →
+      </a>
+
+      <p class="error-footer">
+        Keep riding. Never stop exploring.
+      </p>
+
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

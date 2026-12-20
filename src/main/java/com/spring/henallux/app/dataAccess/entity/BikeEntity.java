@@ -2,6 +2,9 @@ package com.spring.henallux.app.dataAccess.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Represents a bike available in the e-store.
  * A bike is identified by a composite key consisting of its reference
@@ -40,6 +43,9 @@ public class BikeEntity {
     @ManyToOne
     @JoinColumn(name = "orderid")
     private OrderEntity order;
+
+    @OneToMany(mappedBy = "bike")
+    private List<BikePieceEntity> pieces = new ArrayList<>();
 
     public BikeEntity() {}
 
@@ -118,5 +124,13 @@ public class BikeEntity {
 
     public void setOrder(OrderEntity order) {
         this.order = order;
+    }
+
+    public List<BikePieceEntity> getPieces() {
+        return pieces;
+    }
+
+    public void setPieces(List<BikePieceEntity> pieces) {
+        this.pieces = pieces;
     }
 }
