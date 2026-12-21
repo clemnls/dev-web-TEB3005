@@ -14,9 +14,9 @@ import java.util.List;
 public class OrderService {
     private OrderDataAccess orderDataAccess;
 
-    public OrderService(OrderDataAccess orderDataAccess) {
-        this.orderDataAccess = orderDataAccess;
-    }
+//    public OrderService(OrderDataAccess orderDataAccess) {
+//        this.orderDataAccess = orderDataAccess;
+//    }
 
     public List<Order> getAllOrders() {
         return orderDataAccess.findAllOrders();
