@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+
+<head>
+  <title>400 - Bad Request</title>
+  <link rel="stylesheet" th:href="@{/css/errorPage.css}">
+</head>
+
+<body>
+<main layout:fragment="main-content">
+
+  <div class="error-page">
+
+    <div class="error-content">
+
+      <h1 class="error-code">400</h1>
+
+      <h2>Oops! Something went wrong!</h2>
+
+      <p>
+        Your request seems to be invalid.
+        Please check your information and try again.
+      </p>
+
+      <a th:href="@{/catalog}" class="error-button">
+        Back to the shop →
+      </a>
+
+      <p class="error-footer">
+        Keep riding. Never stop exploring.
+      </p>
+
+    </div>
+  </div>
+
+</main>
+</body>
+</html>

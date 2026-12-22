@@ -6,12 +6,13 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import java.util.List;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = PieceMapper.class)
 public interface BikeMapper {
 
     @Mapping(target = "ref", source = "id.ref")
     @Mapping(target = "modelRef", source = "model")
     @Mapping(target = "price", source = "model.price")
+    @Mapping(target = "pieces", source = "pieces")
     Bike bikeEntityToBike(BikeEntity entity);
 
     List<Bike> bikeEntitiesToBikes(List<BikeEntity> entities);

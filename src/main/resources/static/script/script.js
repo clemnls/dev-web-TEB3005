@@ -62,7 +62,18 @@ document.querySelectorAll('.carousel').forEach(carousel => {
  * Updates the product quantity based on the given quantity.
  * @param {number} quantity - The quantity to change the product quantity by - default 1
  */
-function changeQuantity(quantity = 1) {
+document.addEventListener('DOMContentLoaded', () => {
     const input = document.getElementById('quantity');
-    input.value = Math.max(1, Number(input.value) + quantity);
-}
+    const minus = document.querySelector('.qty-minus');
+    const plus = document.querySelector('.qty-plus');
+
+    if (!input || !minus || !plus) return;
+
+    minus.addEventListener('click', () => {
+        input.value = Math.max(1, (Number(input.value) || 1) - 1);
+    });
+
+    plus.addEventListener('click', () => {
+        input.value = (Number(input.value) || 1) + 1;
+    });
+});

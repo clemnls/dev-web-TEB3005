@@ -18,11 +18,17 @@ public class BikePieceEntity {
     @JoinColumn(name = "pieceref", nullable = false)
     private PieceEntity piece;
 
+    @ManyToOne
+    @JoinColumns({
+            @JoinColumn(name = "bikeref", referencedColumnName = "ref", insertable = false, updatable = false),
+            @JoinColumn(name = "modelref", referencedColumnName = "modelref", insertable = false, updatable = false)
+    })
+    private BikeEntity bike;
+
     @Column(name = "quantity", nullable = false)
     private Integer quantity = 1;
 
-    public BikePieceEntity() {
-    }
+    public BikePieceEntity() {}
 
     public BikePieceEntity(String bikeRef, String modelRef, PieceEntity piece, Integer quantity) {
         this.id = new BikePieceId(bikeRef, modelRef, piece.getRef());
@@ -44,6 +50,14 @@ public class BikePieceEntity {
 
     public void setPiece(PieceEntity piece) {
         this.piece = piece;
+    }
+
+    public BikeEntity getBike() {
+        return bike;
+    }
+
+    public void setBike(BikeEntity bike) {
+        this.bike = bike;
     }
 
     public Integer getQuantity() {

@@ -4,6 +4,13 @@
     margin: 100px auto;
 }
 
+.banner.hero {
+    min-height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 .hero > .container p {
     margin-bottom: 10px;
     color: var(--black);

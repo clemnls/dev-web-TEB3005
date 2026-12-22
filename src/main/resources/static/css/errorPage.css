@@ -1,0 +1,50 @@
+.error-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+}
+
+.error-content {
+    max-width: 600px;
+}
+
+.error-code {
+    font-size: 150px;
+    font-weight: bold;
+}
+
+.error-content h2 {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.error-content p {
+    font-size: 15px;
+}
+
+.error-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 15px 25px;
+    background-color: var(--black);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 25px;
+    border: 1px solid transparent;
+}
+
+.error-button:hover {
+    background-color: var(--white);
+    color: var(--black);
+    border: 1px solid var(--black);
+}
+
+.error-footer {
+    text-transform: uppercase;
+    margin-top: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--grey);
+}

@@ -6,7 +6,7 @@
 <head>
     <title th:text="${bikeModel.name}">Bike</title>
     <link rel="stylesheet" th:href="@{/css/detail.css}">
-    <script th:src="@{/script/script.js}"></script>
+    <script th:src="@{/script/script.js}" defer></script>
 </head>
 
 <body>
@@ -19,8 +19,23 @@
 
         <div class="product-layout">
 
-            <div class="product-image bike">
-                <img th:src="@{'/images/content/models/' + ${bikeModel.ref} + '.png'}" th:alt="${bikeModel.name}">
+            <div class="product-gallery">
+                <div class="product-image bike">
+                    <img th:src="@{'/images/content/models/' + ${bikeModel.ref} + '.png'}"
+                         th:alt="${bikeModel.name}">
+                </div>
+
+                <section class="product-pieces" th:if="${!#lists.isEmpty(pieces)}">
+                    <h2 th:text="#{bike.pieces}">Components</h2>
+
+                    <ul>
+                        <li th:each="pq : ${pieces}">
+                            <span th:text="${pq.piece.name}">Wheel</span>
+                            <span class="qty-label" th:text="'x' + ${pq.quantity}">x2</span>
+                        </li>
+                    </ul>
+                </section>
+
             </div>
 
             <div class="product-details">
@@ -60,8 +75,8 @@
                         <legend th:text="#{bike.color}">Color</legend>
 
                         <div class="swatches">
-                            <label class="swatch" th:each="color : ${colors}">
-                                <input type="radio" name="color" th:value="${color}" th:title="${color}" required>
+                            <label class="swatch" th:each="color, iter : ${colors}">
+                                <input type="radio" name="color" th:value="${color}" th:title="${color}" th:checked="${iter.first}" required>
                                 <span th:style="|background-color: ${color};|"></span>
                             </label>
                         </div>
@@ -69,9 +84,9 @@
 
                     <div class="buy-row">
                         <div class="qty">
-                            <button type="button" onclick="changeQuantity(-1)">−</button>
-                            <input id="quantity" type="number" name="quantity" value="1" min="1" th:max="${bikes.size()}">
-                            <button type="button" onclick="changeQuantity(1)">+</button>
+                            <button type="button" class="qty-minus">−</button>
+                            <input id="quantity" type="number" name="quantity" value="1" min="1">
+                            <button type="button" class="qty-plus">+</button>
                         </div>
 
                         <button class="btn-add" type="submit" th:text="#{cart.addToCart}">Add to cart</button>
