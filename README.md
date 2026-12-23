@@ -5,7 +5,7 @@
 Création du fichier `.env` à la racine du projet *ex* :
 
 ```dotenv
-POSTGRES_DB=postgress
+POSTGRES_DB=postgres
 POSTGRES_USER=myuser
 POSTGRES_PASSWORD=secret
 POSTGRES_PORT=5433

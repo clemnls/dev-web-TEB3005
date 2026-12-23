@@ -1,10 +1,64 @@
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: 2rem;
+}
+
 .cart-items table {
     background-color: var(--white);
     color: var(--black);
 
+    display : flex;
+    flex-flow: column nowrap;
+
+    th, td {
+        border: 1px solid var(--grey);
+        padding: 0rem;
+        margin: 0.1rem;
+        text-align: left;
+
+    }
+
+    th {
+        background-color: var(--olive);
+        color: var(--black);
+    }
+
+    td {
+        background-color: var(--white);
+        color: var(--black);
+
+        form {
+            text-align: center;
+            padding-left: 0.1rem;
+
+            input {
+                width: 2rem;
+
+                border: none;
+                border-radius: 0.1rem;
+            }
+        }
+    }
+
+    .column1 {
+        width: 42rem;
+    }
+
+    .column2, column3 {
+        width: 6rem;
+        display: flex;
+        flex-direction: row;
+    }
+
     .delete {
         background-color: var(--black);
         color: var(--white);
+
+        margin: 1rem;
+        padding: 1rem;
 
         :hover {
             background-color: var(--white);
@@ -23,5 +77,20 @@
     .update-data {
         display: flex;
         flex-direction: column;
+
+        :hover {
+            font-size: calc(initial + 0.125rem);
+        }
+    }
+}
+
+.checkout {
+    border: 1px solid var(--olive);
+    background-color: var(--white);
+    color: var(--black);
+
+    :hover {
+        background-color: var(--olive);
+        color: var(--black);
     }
 }
