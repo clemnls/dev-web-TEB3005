@@ -30,7 +30,7 @@ public class CartCookieService {
     public Map<String, Integer> read(String raw) {
         Map<String, Integer> map = new LinkedHashMap<>();
         if (raw == null || raw.isBlank()) return map;
-        for (String part : raw.split("-")) {
+        for (String part : raw.split("~")) {
             String[] p = part.split(":");
             if (p.length != 2) continue;
             try {
@@ -45,7 +45,7 @@ public class CartCookieService {
     public void write(HttpServletResponse response, Map<String, Integer> map) {
         String value = map.entrySet().stream()
                 .map(e -> e.getKey() + ":" + e.getValue())
-                .collect(Collectors.joining("-"));
+                .collect(Collectors.joining("~"));
         ResponseCookie cookie = ResponseCookie.from(COOKIE_NAME, value)
                 .httpOnly(true)
                 .secure(false)        // TODO true in production (HTTPS)

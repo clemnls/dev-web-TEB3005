@@ -13,6 +13,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
@@ -64,6 +65,18 @@ class ClientServiceTest {
 
         assertNotNull(exception);
         verify(clientDataAccess, never()).save(any());
+    }
+
+    @Test
+    void registerWithEmailTrimAndLowerCase() {
+        form.setEmail(" JEAN@Test.be ");
+
+        when(clientDataAccess.existsByEmail("jean@test.be")).thenReturn(false);
+        when(passwordEncoder.encode("password123")).thenReturn("encodedPassword");
+
+        clientService.register(form);
+
+        verify(clientDataAccess).save(any(Client.class));
     }
 
     @Test

@@ -77,3 +77,19 @@ document.addEventListener('DOMContentLoaded', () => {
         input.value = (Number(input.value) || 1) + 1;
     });
 });
+
+document.getElementById('add-to-cart')?.addEventListener('submit', event => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const ref = form.querySelector('input[name="bikeRef"]:checked, input[name="accessoryRef"]').value;
+    const quantity = form.querySelector('input[name="quantity"]').value;
+    const message = document.getElementById('cart-message');
+
+    fetch(`${form.action}/${encodeURIComponent(ref)}/${quantity}`, {
+        method: 'POST',
+        body: new URLSearchParams(new FormData(form))
+    })
+        .then(r => message.textContent = r.ok ? '✔ sucess' : '✖ error')
+        .catch(() => message.textContent = '✖ error');
+});

@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -43,10 +44,17 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Integer> {
     int updateTotalPrice(@Param("id") int id, @Param("newTotalPrice") int newTotalPrice);
 
     @Modifying
-    @Query(countQuery = """
-                INSERT INTO OrderAccessory (order_id, accessory_ref, quantity)
-                VALUES (:orderId, :ref, :qty)
-                ON CONFLICT (order_id, accessory_ref) DO UPDATE SET quantity = :qty
-            """, nativeQuery = true)
-    void upsertAccessoryOrder(@Param("orderId") int orderId, @Param("ref") String ref, @Param("qty") int qty);
+    @Transactional
+    @Query(value = """
+        INSERT INTO orders (id, accessory_name, quantity)
+        VALUES (:id, :accessoryName, :quantity)
+        ON CONFLICT (id) DO UPDATE
+        SET accessory_name = EXCLUDED.accessory_name,
+            quantity = EXCLUDED.quantity
+        """, nativeQuery = true)
+    void upsertAccessoryOrder(
+            @Param("id") int id,
+            @Param("accessoryName") String accessoryName,
+            @Param("quantity") int quantity
+    );
 }
