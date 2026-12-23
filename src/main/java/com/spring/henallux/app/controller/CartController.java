@@ -36,7 +36,7 @@ public class CartController {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         model.addAttribute("items", items);
         model.addAttribute("total", total);
-        return "cart-detail"; // your Thymeleaf/JSP view name
+        return "cart-detail";
     }
 
     @PostMapping("/add/{productId}/{quantity}")
@@ -51,26 +51,25 @@ public class CartController {
         return ResponseEntity.ok(Map.of("count", count(cart)));
     }
 
-    @PutMapping("/updateQuantity/{productId}/{newQuantity}")
-    @ResponseBody
-    public ResponseEntity<Map<String, Integer>> update(@PathVariable String productId, @PathVariable int newQuantity,
+    @PostMapping("/updateQuantity/{productId}/{newQuantity}")
+    public String update(@PathVariable String productId, @PathVariable int newQuantity,
                                                        @CookieValue(name = "cart", required = false) String cookie, HttpServletResponse response) {
-        if (newQuantity < 1 || newQuantity > MAX_QTY) return ResponseEntity.badRequest().build();
+        if (newQuantity < 1 || newQuantity > MAX_QTY) return "redirect:/cart";
         Map<String, Integer> cart = cartCookieService.read(cookie);
-        if (!cart.containsKey(productId)) return ResponseEntity.notFound().build();
+        if (!cart.containsKey(productId)) return "rediret:/cart";
         cart.put(productId, newQuantity);
         cartCookieService.write(response, cart);
-        return ResponseEntity.ok(Map.of("count", count(cart)));
+        return "redirect:/cart";
     }
 
     @DeleteMapping("/delete/{productId}")
     @ResponseBody
-    public ResponseEntity<Map<String, Integer>> delete(@PathVariable String productId,
+    public String delete(@PathVariable String productId,
                                                        @CookieValue(name = "cart", required = false) String cookie, HttpServletResponse response) {
         Map<String, Integer> cart = cartCookieService.read(cookie);
         cart.remove(productId);
         cartCookieService.write(response, cart);
-        return ResponseEntity.ok(Map.of("count", count(cart)));
+        return "redirect:/cart";
     }
 
     private int count(Map<String, Integer> cart) {
