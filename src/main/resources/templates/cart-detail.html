@@ -13,9 +13,11 @@
     <section class="cart-items">
         <table>
             <thead>
-                <th class="column1">Product</th>
-                <th class="column2">Quantity</th>
-                <th class="column3">Delete</th>
+                <tr>
+                    <th class="column1">Product</th>
+                    <th class="column2">Quantity</th>
+                    <th class="column3">Delete</th>
+                </tr>
             </thead>
             <tbody th:each="item : ${items}">
                 <tr>
@@ -33,7 +35,7 @@
                     </td>
                     <td class="column3">
                         <form th:method="GET" th:action="@{/cart/delete/${item.product.ref}}">
-                            <input th:type="submit" class="delete">Delete</input>
+                            <input th:type="submit" class="delete" value="🚮" />
                         </form>
                     </td>
                 </tr>

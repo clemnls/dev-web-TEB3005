@@ -64,7 +64,6 @@ public class CartController {
     }
 
     @GetMapping("/delete/{productId}")
-    @ResponseBody
     public String delete(@PathVariable String productId,
                        @CookieValue(name = "cart", required = false) String cookie, HttpServletResponse response) {
         Map<String, Integer> cart = cartCookieService.read(cookie);
