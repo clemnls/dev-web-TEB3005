@@ -90,6 +90,6 @@ document.getElementById('add-to-cart')?.addEventListener('submit', event => {
         method: 'POST',
         body: new URLSearchParams(new FormData(form))
     })
-        .then(r => message.textContent = r.ok ? '✔ sucess' : '✖ error')
+        .then(r => message.textContent = r.ok ? '✔ success' : '✖ error')
         .catch(() => message.textContent = '✖ error');
 });

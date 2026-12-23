@@ -35,6 +35,8 @@ public class WebSecurityConfiguration {
             "/cart/**",
             REGISTER_PAGE_URL,
             LOGIN_PAGE_URL,
+            "/order/*/success",
+            "/order/*/cancelled",
             "/error",
             "/error/**"
     };

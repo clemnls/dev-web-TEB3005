@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr"
+      th:lang="${#locale.language}"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{payment.return.title}">Payment return</title>
+</head>
+
+<body>
+<main layout:fragment="main-content">
+    <section th:if="${paymentError}">
+        <h1 th:text="#{payment.return.error.title}">Payment not confirmed</h1>
+
+        <p th:text="#{payment.return.error.message}">
+            Your order has been saved, but the payment could not be confirmed.
+        </p>
+
+        <p>
+            <span th:text="#{payment.return.orderNumber}">Order number</span>:
+            <strong th:text="${order.id}">1</strong>
+        </p>
+
+        <a th:href="@{/order/{id}/payment(id=${order.id})}"
+           th:text="#{payment.return.retry}">
+            Try payment again
+        </a>
+    </section>
+
+    <section th:unless="${paymentError}">
+        <h1 th:text="#{payment.return.success.title}">Order saved</h1>
+
+        <p>
+            <span th:text="#{payment.return.orderNumber}">Order number</span>:
+            <strong th:text="${order.id}">1</strong>
+        </p>
+
+        <p th:text="#{payment.return.pending.message}">
+            Your order has been saved. Payment confirmation is pending.
+        </p>
+    </section>
+
+    <p>
+        <a th:href="@{/}" th:text="#{payment.return.home}">
+            Back to home
+        </a>
+    </p>
+</main>
+</body>
+</html>

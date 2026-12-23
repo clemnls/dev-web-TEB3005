@@ -1,6 +1,8 @@
-package com.spring.henallux.app.dataAccess.util;
+package com.spring.henallux.app.dataAccess.dao;
 
 import com.spring.henallux.app.dataAccess.repository.ModelPieceRepository;
+import com.spring.henallux.app.dataAccess.util.ModelPieceDataAccess;
+import com.spring.henallux.app.dataAccess.util.PieceMapper;
 import com.spring.henallux.app.model.PieceQuantity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;

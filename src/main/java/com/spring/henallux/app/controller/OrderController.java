@@ -4,6 +4,7 @@ import com.spring.henallux.app.dataAccess.dao.OrderDAO;
 import com.spring.henallux.app.model.*;
 import com.spring.henallux.app.service.CartCookieService;
 import com.spring.henallux.app.service.ClientService;
+import com.spring.henallux.app.service.InvoiceService;
 import com.spring.henallux.app.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -16,7 +17,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
-import java.util.Map;
 import java.util.Objects;
 
 @Controller
@@ -30,15 +30,17 @@ public class OrderController {
 
     private OrderService orderService;
     private ClientService clientService;
+    private InvoiceService invoiceService;
 
     @Autowired
-    public OrderController(CartCookieService cartCookieService, OrderDAO orderDAO, OrderService orderService, ClientService clientService){
+    public OrderController(CartCookieService cartCookieService, OrderDAO orderDAO, OrderService orderService, ClientService clientService, InvoiceService invoiceService) {
         this.bikes = new ArrayList<>();
         this.accessories = new ArrayList<>();
         this.cartCookieService = cartCookieService;
         this.orderService = orderService;
         this.clientService = clientService;
         this.orderDAO = orderDAO;
+        this.invoiceService = invoiceService;
     }
 
     @GetMapping("/confirm")
@@ -115,15 +117,32 @@ public class OrderController {
     }
 
     @GetMapping("/{id}/success")
-    public String paymentSuccess(@PathVariable int id, @RequestParam Map<String, String> paypalParams, Model model) {
+    public String paymentSuccess(@PathVariable int id, Model model) {
 
         Order order = orderService.getOrderById(id);
+
+        if (order == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        invoiceService.createInvoice(order);
+
+        model.addAttribute("order", order);
+        model.addAttribute("paymentError", false);
+
+        return "payment-return";
+    }
+
+    @GetMapping("/{id}/cancelled")
+    public String paymentCancelled(@PathVariable int id, Model model) {
+        Order order = orderService.getOrderById(id);
+
         if (order == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
 
         model.addAttribute("order", order);
-        model.addAttribute("paypalParams", paypalParams);
+        model.addAttribute("paymentError", true);
 
         return "payment-return";
     }
