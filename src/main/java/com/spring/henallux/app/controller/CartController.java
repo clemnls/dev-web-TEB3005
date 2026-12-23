@@ -56,14 +56,13 @@ public class CartController {
                                                        @CookieValue(name = "cart", required = false) String cookie, HttpServletResponse response) {
         if (newQuantity < 1 || newQuantity > MAX_QTY) return "redirect:/cart";
         Map<String, Integer> cart = cartCookieService.read(cookie);
-        if (!cart.containsKey(productId)) return "rediret:/cart";
+        if (!cart.containsKey(productId)) return "redirect:/cart";
         cart.put(productId, newQuantity);
         cartCookieService.write(response, cart);
         return "redirect:/cart";
     }
 
     @PostMapping("/delete/{productId}")
-    @ResponseBody
     public String delete(@PathVariable String productId,
                                                        @CookieValue(name = "cart", required = false) String cookie, HttpServletResponse response) {
         Map<String, Integer> cart = cartCookieService.read(cookie);
