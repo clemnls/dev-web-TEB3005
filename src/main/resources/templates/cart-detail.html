@@ -19,26 +19,30 @@
             </thead>
             <tbody th:each="item : ${items}">
                 <tr>
-                    <td th:text="${item.product.name}"></td>
+                    <td th:text="${item.product.label}"></td>
                     <td>
                         <div class="quantity-data" th:text="${item.quantity}"></div>
                         <div class="update-data">
-                            <form class="increace" th:method="PUT" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity + 1})}">
-                                <input th:type="submit" class="update" th:value="+">
+                            <form class="increace" th:method="POST" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity + 1})}">
+                                <input th:type="submit" class="update" value="+" />
                             </form>
-                            <form class="increace" th:method="PUT" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity - 1})}">
-                                <input th:type="submit" class="update" th:value="-">
+                            <form class="increace" th:method="POST" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity - 1})}">
+                                <input th:type="submit" class="update" value="-" />
                             </form>
                         </div>
                     </td>
                     <td>
-                        <form th:method="DELETE" th:action="@{/cart/delete/${item.id}}">
-                            <button type="submit" class="delete" th:value="${item.product.id}" th:text="Delete"></button>
+                        <form th:method="DELETE" th:action="@{/cart/delete/${item.product.ref}}">
+                            <button type="submit" class="delete" th:value="${item.product.ref}">Delete</button>
                         </form>
                     </td>
                 </tr>
             </tbody>
         </table>
+
+        <p>
+            Your cart has a value of <span th:value="${total}"></span>
+        </p>
 
         <a th:href="@{/order/confirm}" class="checkout">Checkout</a>
     </section>

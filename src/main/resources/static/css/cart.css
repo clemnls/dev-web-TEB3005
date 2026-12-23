@@ -5,10 +5,19 @@
     .delete {
         background-color: var(--black);
         color: var(--white);
+
+        :hover {
+            background-color: var(--white);
+            color: var(--black);
+        }
     }
 
     .update {
         color: var(--grey);
+
+        :hover {
+            font-size: 110%;
+        }
     }
 
     .update-data {

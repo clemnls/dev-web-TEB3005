@@ -36,7 +36,7 @@ public class CartController {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         model.addAttribute("items", items);
         model.addAttribute("total", total);
-        return "cart-detail"; // your Thymeleaf/JSP view name
+        return "cart-detail";
     }
 
     @PostMapping("/add/{productId}/{quantity}")
@@ -51,7 +51,7 @@ public class CartController {
         return ResponseEntity.ok(Map.of("count", count(cart)));
     }
 
-    @PutMapping("/updateQuantity/{productId}/{newQuantity}")
+    @PostMapping("/updateQuantity/{productId}/{newQuantity}")
     @ResponseBody
     public ResponseEntity<Map<String, Integer>> update(@PathVariable String productId, @PathVariable int newQuantity,
                                                        @CookieValue(name = "cart", required = false) String cookie, HttpServletResponse response) {
