@@ -9,7 +9,7 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface AccessoryMapper {
     Accessory accessoryEntityToAccessory(AccessoryEntity entity);
-    List<Accessory> accessoryEntityListToAccessory(List<AccessoryEntity> accessory);
+    List<Accessory> accessoryEntitiesToAccessories(List<AccessoryEntity> accessory);
     AccessoryEntity accessoryToAccessoryEntity(Accessory accessory);
-    List<AccessoryEntity> accessoryToAccessoryEntityList(List<Accessory> accessory);
+    List<AccessoryEntity> accessoryToAccessoryEntities(List<Accessory> accessory);
 }

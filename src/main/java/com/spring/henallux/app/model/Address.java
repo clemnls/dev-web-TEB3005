@@ -12,6 +12,8 @@ public class Address {
     private String boxNumber;
     private Locality locality;
 
+    public Address() {}
+
     public Address(String streetName, Integer streetNumber,
                    String boxNumber, Locality locality) {
         setStreetName(streetName);
@@ -19,8 +21,6 @@ public class Address {
         setBoxNumber(boxNumber);
         setLocality(locality);
     }
-
-    public Address(){};
 
     public Address(String streetName, Integer streetNumber,
                    String boxNumber, String postalCode,

@@ -2,7 +2,9 @@ package com.spring.henallux.app.dataAccess.repository;
 
 import com.spring.henallux.app.dataAccess.entity.BikeEntity;
 import com.spring.henallux.app.dataAccess.entity.BikeId;
+import com.spring.henallux.app.dataAccess.entity.OrderEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -36,4 +38,12 @@ public interface BikeRepository extends JpaRepository<BikeEntity, BikeId> {
         WHERE b.id = :bikeId
     """)
     BikeEntity findById(@Param("bikeId") String bikeId);
+
+    List<BikeEntity> order(OrderEntity order);
+
+    @Modifying
+    @Query("""
+        UPDATE BikeEntity b SET b.order = :orderId WHERE b.id = :bikeId
+    """)
+    void updateOrder(@Param("bikeId") String bikeId, @Param("orderId") int orderId);
 }

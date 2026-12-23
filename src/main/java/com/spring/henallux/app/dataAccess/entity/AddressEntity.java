@@ -1,5 +1,6 @@
 package com.spring.henallux.app.dataAccess.entity;
 
+import com.spring.henallux.app.model.Address;
 import jakarta.persistence.*;
 
 /**
@@ -34,6 +35,10 @@ public class AddressEntity {
         this.streetNumber = streetNumber;
         this.boxNumber = boxNumber;
         this.locality = locality;
+    }
+
+    public AddressEntity(Address address) {
+        this(address.getStreetName(), address.getStreetNumber(), address.getBoxNumber(), new LocalityEntity(address.getLocality()));
     }
 
     public Integer getId() {

@@ -1,6 +1,7 @@
 package com.spring.henallux.app.dataAccess.repository;
 
 import com.spring.henallux.app.dataAccess.entity.AccessoryEntity;
+import com.spring.henallux.app.model.Accessory;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -31,4 +32,10 @@ public interface AccessoryRepository extends JpaRepository<AccessoryEntity, Stri
     List<AccessoryEntity> search(@Param("type") String type,
                                  @Param("maxPrice") BigDecimal maxPrice,
                                  @Param("search") String search);
+
+    // @Query("""
+    //     INSERT INTO AccessoryEntity a SET
+    //             a. = accessory.
+    //     """)
+    // void save(Accessory accessory);
 }

@@ -19,6 +19,8 @@ public class Order {
     private Client client;
     private ArrayList<OrderLine> orderLines;
 
+    public Order() {}
+
     public Order(Integer id, LocalDateTime createdAt, BigDecimal totalPrice,
                  Client client, ArrayList<OrderLine> orderLines)  {
         setId(id);
