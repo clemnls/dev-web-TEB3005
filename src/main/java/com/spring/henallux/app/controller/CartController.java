@@ -62,7 +62,7 @@ public class CartController {
         return "redirect:/cart";
     }
 
-    @DeleteMapping("/delete/{productId}")
+    @PostMapping("/delete/{productId}")
     @ResponseBody
     public String delete(@PathVariable String productId,
                                                        @CookieValue(name = "cart", required = false) String cookie, HttpServletResponse response) {
