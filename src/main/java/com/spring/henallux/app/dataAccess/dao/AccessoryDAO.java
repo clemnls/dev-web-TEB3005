@@ -49,4 +49,9 @@ public class AccessoryDAO implements AccessoryDataAccess{
         return mapper.accessoryEntitiesToAccessories(
                 accessoryRepository.search(type, maxPrice, search));
     }
+
+    @Override
+    public void create(Accessory accessory) {
+        accessoryRepository.save(mapper.accessoryToAccessoryEntity(accessory));
+    }
 }

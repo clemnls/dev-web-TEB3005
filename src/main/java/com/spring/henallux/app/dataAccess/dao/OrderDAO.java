@@ -7,6 +7,7 @@ import com.spring.henallux.app.model.*;
 import com.spring.henallux.app.dataAccess.repository.OrderRepository;
 import com.spring.henallux.app.dataAccess.util.OrderMapper;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
@@ -21,6 +22,7 @@ public class OrderDAO implements OrderDataAccess {
     private final OrderRepository orderRepository;
     private final OrderMapper mapper;
 
+    @Autowired
     public OrderDAO(OrderRepository orderRepository, OrderMapper mapper,  BikeDAO bikeDAO, AccessoryDAO accessoryDAO) {
         this.orderRepository = orderRepository;
         this.mapper = mapper;
@@ -35,7 +37,7 @@ public class OrderDAO implements OrderDataAccess {
      */
     @Override
     public List<Order> findAllOrders() {
-        return mapper.orderEntityToOrderList(orderRepository.findAll());
+        return mapper.entityToOrders(orderRepository.findAll());
     }
 
     /**
@@ -46,7 +48,7 @@ public class OrderDAO implements OrderDataAccess {
      */
     @Override
     public List<Order> findAllOrders(Client user) {
-        return mapper.orderEntityToOrderList(orderRepository.findAllOrdersByClient(user.getEmail()));
+        return mapper.entityToOrders(orderRepository.findAllOrdersByClient(user.getEmail()));
     }
 
     /**
@@ -58,7 +60,7 @@ public class OrderDAO implements OrderDataAccess {
      */
     @Override
     public List<Order> findAllOrders(Client user, boolean isPaid) {
-        return mapper.orderEntityToOrderList(orderRepository.findAllOrdersByClient(user.getEmail(), isPaid));
+        return mapper.entityToOrders(orderRepository.findAllOrdersByClient(user.getEmail(), isPaid));
     }
 
     /**
@@ -69,7 +71,7 @@ public class OrderDAO implements OrderDataAccess {
      */
     @Override
     public Order findOrderById(int orderId) {
-        return mapper.orderEntityToOrder(orderRepository.findOrderById(orderId));
+        return mapper.entityToOrder(orderRepository.findOrderById(orderId));
     }
 
     /**
@@ -85,7 +87,7 @@ public class OrderDAO implements OrderDataAccess {
             totalPrice = totalPrice.add(line.getProduct().getPrice());
         }
         ClientEntity clientEntity = new ClientEntity(user);
-        Order newOrder = mapper.orderEntityToOrder(orderRepository.save(new OrderEntity(LocalDate.now(), totalPrice, clientEntity)));
+        Order newOrder = mapper.entityToOrder(orderRepository.save(new OrderEntity(LocalDate.now(), totalPrice, clientEntity)));
 
         for  (OrderLine line: orderLines) {
             if (line.getProduct() instanceof Bike) {
