@@ -1,76 +1,96 @@
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin: 2rem;
+}
+
 .cart-items table {
-    width: 100%;
-    padding: 0 10px;
     background-color: var(--white);
     color: var(--black);
+
+    display : flex;
+    flex-flow: column nowrap;
+
+    th, td {
+        border: 1px solid var(--grey);
+        padding: 0rem;
+        margin: 0.1rem;
+        text-align: left;
+
+    }
+
+    th {
+        background-color: var(--olive);
+        color: var(--black);
+    }
+
+    td {
+        background-color: var(--white);
+        color: var(--black);
+
+        form {
+            text-align: center;
+            padding-left: 0.1rem;
+
+            input {
+                width: 2rem;
+
+                border: none;
+                border-radius: 0.1rem;
+            }
+        }
+    }
+
+    .column1 {
+        width: 42rem;
+    }
+
+    .column2, column3 {
+        width: 6rem;
+        display: flex;
+        flex-direction: row;
+    }
+
+    .delete {
+        background-color: var(--black);
+        color: var(--white);
+
+        margin: 1rem;
+        padding: 1rem;
+
+        :hover {
+            background-color: var(--white);
+            color: var(--black);
+        }
+    }
+
+    .update {
+        color: var(--grey);
+
+        :hover {
+            font-size: 110%;
+        }
+    }
+
+    .update-data {
+        display: flex;
+        flex-direction: column;
+
+        :hover {
+            font-size: calc(initial + 0.125rem);
+        }
+    }
 }
 
-.cart-items table th {
-    background-color: var(--black);
-    color: var(--white);
-}
-
-.cart-items table th,
-.cart-items table td {
-    padding: 15px;
-    border-bottom: 1px solid var(--grey);
-    text-align: left;
-}
-
-.cart-items table .delete {
-    background-color: var(--black);
-    color: var(--white);
-    border: none;
-    padding: 10px 12px;
-    cursor: pointer;
-}
-
-.cart-items table .delete:hover {
+.checkout {
+    border: 1px solid var(--olive);
     background-color: var(--white);
     color: var(--black);
-    border: 1px solid var(--black);
-}
 
-.cart-items table .update {
-    color: var(--black);
-    background-color: var(--white);
-    border: 1px solid var(--grey);
-    padding: 5px 10px;
-    cursor: pointer;
-}
-
-.cart-items table .update:hover {
-    font-size: 110%;
-    background-color: var(--black);
-    color: var(--white);
-}
-
-.cart-items table .update-data {
-    display: flex;
-    gap: 10px;
-    margin-top: 5px;
-}
-
-.cart-items p {
-    margin-top: 20px;
-    text-align: right;
-}
-
-.cart-items .box-checkout {
-    display: flex;
-    justify-content: flex-end;
-}
-
-.cart-items .checkout {
-    display: block;
-    width: fit-content;
-    margin: 15px 0;
-    padding: 10px 15px;
-    background-color: var(--black);
-    color: var(--white);
-}
-
-.cart-items .checkout:hover {
-    background-color: var(--white);
-    color: var(--black);
+    :hover {
+        background-color: var(--olive);
+        color: var(--black);
+    }
 }

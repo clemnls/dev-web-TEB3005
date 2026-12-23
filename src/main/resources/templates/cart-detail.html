@@ -13,14 +13,14 @@
     <section class="cart-items">
         <table>
             <thead>
-                <th>Produit</th>
-                <th>Quantity</th>
-                <th>Delete</th>
+                <th class="column1">Product</th>
+                <th class="column2">Quantity</th>
+                <th class="column3">Delete</th>
             </thead>
             <tbody th:each="item : ${items}">
                 <tr>
-                    <td th:text="${item.product.label}"></td>
-                    <td>
+                    <td th:text="${item.product.label}" class="column1"></td>
+                    <td class="column2">
                         <div class="quantity-data" th:text="${item.quantity}"></div>
                         <div class="update-data">
                             <form class="increace" th:method="POST" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity + 1})}">
@@ -31,9 +31,9 @@
                             </form>
                         </div>
                     </td>
-                    <td>
-                        <form th:method="post" th:action="@{/cart/delete/{ref}(ref=${item.product.ref})}">
-                            <button type="submit" class="delete">Delete</button>
+                    <td class="column3">
+                        <form th:method="DELETE" th:action="@{/cart/delete/${item.product.ref}}">
+                            <button type="submit" class="delete" th:value="${item.product.ref}">Delete</button>
                         </form>
                     </td>
                 </tr>
@@ -43,9 +43,8 @@
         <p>
             Your cart has a value of <span th:value="${total}"></span>
         </p>
-        <div id="box-checkout">
-            <a th:href="@{/order/confirm}" class="checkout">Checkout</a>
-        </div>
+
+        <a th:href="@{/order/confirm}" class="checkout">Checkout</a>
     </section>
 </main>
 </body>
