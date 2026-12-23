@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
 
 @Service
 public class BikeService {
@@ -23,7 +24,7 @@ public class BikeService {
         return bikeDataAccess.findAllByModelRef(modelRef);
     }
 
-    public List<String> findAllColorsByModelRef(String modelRef) {
+    public Map<String, String> findAllColorsByModelRef(String modelRef) {
         return bikeDataAccess.findAllColorsByModelRef(modelRef);
     }
 

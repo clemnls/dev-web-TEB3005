@@ -24,18 +24,18 @@ public interface BikeRepository extends JpaRepository<BikeEntity, BikeId> {
     List<BikeEntity> findAllByModelRefAndIsInStockTrue(@Param("modelRef") String modelRef);
 
     @Query("""
-        SELECT DISTINCT b.decoration.id.color
+        SELECT DISTINCT b.decoration.id.color, b.id.ref
         FROM BikeEntity b
         WHERE b.model.ref = :modelRef
         AND b.isInStock = true
         AND b.decoration IS NOT NULL
         """)
-    List<String> findAllColorsByModelRef(@Param("modelRef") String modelRef);
+    List<Object[]> findAllColorsByModelRef(@Param("modelRef") String modelRef);
 
     @Query("""
         SELECT DISTINCT b
         FROM BikeEntity b
-        WHERE b.id = :bikeId
+        WHERE b.id.ref = :bikeId
     """)
     BikeEntity findById(@Param("bikeId") String bikeId);
 

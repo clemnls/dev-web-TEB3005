@@ -68,16 +68,20 @@
                 <p class="stock in" th:if="${inStock}" th:text="#{bike.inStock}">In stock</p>
                 <p class="stock out" th:unless="${inStock}" th:text="#{bike.outOfStock}">Out of stock</p>
 
-                <form th:if="${inStock}" method="post" th:action="@{/cart/add}">
+                <form id="add-to-cart" th:if="${inStock}" method="post" th:action="@{/cart/add}">
                     <input type="hidden" name="modelRef" th:value="${bikeModel.ref}">
 
                     <fieldset class="product-color">
                         <legend th:text="#{bike.color}">Color</legend>
-
                         <div class="swatches">
                             <label class="swatch" th:each="color, iter : ${colors}">
-                                <input type="radio" name="color" th:value="${color}" th:title="${color}" th:checked="${iter.first}" required>
-                                <span th:style="|background-color: ${color};|"></span>
+                                <input type="radio"
+                                       name="bikeRef"
+                                       th:value="${color.value}"
+                                       th:title="${color.key}"
+                                       th:checked="${iter.first}"
+                                       required>
+                                <span th:style="|background-color: ${color.key};|"></span>
                             </label>
                         </div>
                     </fieldset>
@@ -85,13 +89,14 @@
                     <div class="buy-row">
                         <div class="qty">
                             <button type="button" class="qty-minus">−</button>
-                            <input id="quantity" type="number" name="quantity" value="1" min="1">
+                            <input class="qty-input" type="number" name="quantity" value="1" min="1">
                             <button type="button" class="qty-plus">+</button>
                         </div>
 
                         <button class="btn-add" type="submit" th:text="#{cart.addToCart}">Add to cart</button>
                     </div>
                 </form>
+                <p id="cart-message"></p>
             </div>
         </div>
     </div>
