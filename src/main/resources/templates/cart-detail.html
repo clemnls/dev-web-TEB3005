@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" th:href="@{/css/cart.css}">
+    <script th:src="@{/script/script.js}"></script>
+</head>
+<body>
+<main layout:fragment="main-content">
+    <section class="cart-items">
+        <table>
+            <thead>
+                <th>Produit</th>
+                <th>Quantity</th>
+                <th>Delete</th>
+            </thead>
+            <tbody th:each="item : ${items}">
+                <tr>
+                    <td th:text="${item.product.name}"></td>
+                    <td>
+                        <div class="quantity-data" th:text="${item.quantity}"></div>
+                        <div class="update-data">
+                            <form class="increace" th:method="PUT" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity + 1})}">
+                                <input th:type="submit" class="update" th:value="+">
+                            </form>
+                            <form class="increace" th:method="PUT" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity - 1})}">
+                                <input th:type="submit" class="update" th:value="-">
+                            </form>
+                        </div>
+                    </td>
+                    <td>
+                        <form th:method="DELETE" th:action="@{/cart/delete/${item.id}}">
+                            <button type="submit" class="delete" th:value="${item.product.id}" th:text="Delete"></button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a th:href="@{/order/confirm}" class="checkout">Checkout</a>
+    </section>
+</main>
+</body>
+</html>
