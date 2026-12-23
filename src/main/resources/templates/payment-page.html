@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"
+      th:lang="${#locale.language}"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{payment.title}">Order payment</title>
+</head>
+
+<body>
+<main layout:fragment="main-content">
+    <h1 th:text="#{payment.title}">Order payment</h1>
+
+    <p>
+        <span th:text="#{payment.orderNumber}">Order No.</span>
+        <span th:text="${order.id}">1</span>
+    </p>
+
+    <p>
+        <span th:text="#{payment.total}">Total</span>:
+        <span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 2)}">0.00</span>
+        €
+    </p>
+
+    <form method="post" action="https://www.sandbox.paypal.com/cgi-bin/webscr">
+        <input type="hidden" name="cmd" value="_xclick">
+        <input type="hidden" name="business" th:value="${sellerEmail}">
+        <input type="hidden" name="item_name" th:value="${'Order ' + order.id}">
+        <input type="hidden" name="amount" th:value="${paypalAmount}">
+        <input type="hidden" name="currency_code" value="EUR">
+        <input type="hidden" name="custom" th:value="${order.id}">
+
+        <input type="hidden" name="return"
+               th:value="${baseUrl + '/order/' + order.id + '/success'}">
+        <input type="hidden" name="cancel_return"
+               th:value="${baseUrl + '/order/' + order.id + '/payment?cancelled=true'}">
+
+        <button type="submit" th:text="#{payment.payWithPayPal}">
+            Pay with PayPal
+        </button>
+    </form>
+
+    <a th:href="@{/order/confirm}" th:text="#{payment.backToSummary}">
+        Back to order summary
+    </a>
+</main>
+</body>
+</html>

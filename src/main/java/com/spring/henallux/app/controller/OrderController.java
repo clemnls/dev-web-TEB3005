@@ -3,16 +3,21 @@ package com.spring.henallux.app.controller;
 import com.spring.henallux.app.dataAccess.dao.OrderDAO;
 import com.spring.henallux.app.model.*;
 import com.spring.henallux.app.service.CartCookieService;
+import com.spring.henallux.app.service.ClientService;
+import com.spring.henallux.app.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.CookieValue;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.Map;
+import java.util.Objects;
 
 @Controller
 @RequestMapping("/order")
@@ -23,11 +28,16 @@ public class OrderController {
     private CartCookieService cartCookieService;
     private OrderDAO orderDAO;
 
+    private OrderService orderService;
+    private ClientService clientService;
+
     @Autowired
-    public OrderController(CartCookieService cartCookieService, OrderDAO orderDAO){
+    public OrderController(CartCookieService cartCookieService, OrderDAO orderDAO, OrderService orderService, ClientService clientService){
         this.bikes = new ArrayList<>();
         this.accessories = new ArrayList<>();
         this.cartCookieService = cartCookieService;
+        this.orderService = orderService;
+        this.clientService = clientService;
         this.orderDAO = orderDAO;
     }
 
@@ -53,7 +63,7 @@ public class OrderController {
         return "order-recap";
     }
 
-    @PostMapping("/")
+    @PostMapping
     public String saveOrder(Client user, Model model){
         ArrayList<OrderLine> orderLines = new ArrayList<>();
 
@@ -71,6 +81,51 @@ public class OrderController {
         Order newOrder = orderDAO.createOrder(user, orderLines);
         model.addAttribute("Order", newOrder);
         return "redirect:/order/" + newOrder.getId() + "/payment";
+    }
+
+    @GetMapping("/{id}/payment")
+    public String getPaymentPage(@PathVariable int id, Model model, Authentication authentication) {
+
+        if (authentication == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+
+        Order order = orderService.getOrderById(id);
+        if (order == null) {
+            return "redirect:/order/confirm";
+        }
+
+        Client client = clientService.findByEmail(authentication.getName());
+
+        if (client == null || order.getClient() == null
+                || !Objects.equals(order.getClient().getEmail(), client.getEmail())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN);
+        }
+
+        String paypalMail = System.getenv("PAYPAL_MAIL");
+
+        String paypalAmount = order.getTotalPrice().setScale(2, RoundingMode.HALF_UP).toPlainString();
+
+        model.addAttribute("paypalAmount", paypalAmount);
+        model.addAttribute("order", order);
+        model.addAttribute("sellerEmail", paypalMail);
+        model.addAttribute("baseUrl", "https://localhost:8443");
+
+        return "payment-page";
+    }
+
+    @GetMapping("/{id}/success")
+    public String paymentSuccess(@PathVariable int id, @RequestParam Map<String, String> paypalParams, Model model) {
+
+        Order order = orderService.getOrderById(id);
+        if (order == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        model.addAttribute("order", order);
+        model.addAttribute("paypalParams", paypalParams);
+
+        return "payment-return";
     }
 
 }

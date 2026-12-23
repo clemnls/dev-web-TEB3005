@@ -12,11 +12,11 @@ import java.util.List;
 
 @Service
 public class OrderService {
-    private OrderDataAccess orderDataAccess;
+    private final OrderDataAccess orderDataAccess;
 
-//    public OrderService(OrderDataAccess orderDataAccess) {
-//        this.orderDataAccess = orderDataAccess;
-//    }
+    public OrderService(OrderDataAccess orderDataAccess) {
+        this.orderDataAccess = orderDataAccess;
+    }
 
     public List<Order> getAllOrders() {
         return orderDataAccess.findAllOrders();

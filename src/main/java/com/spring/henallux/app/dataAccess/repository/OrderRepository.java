@@ -37,7 +37,7 @@ public interface OrderRepository extends JpaRepository<OrderEntity, Integer> {
         where o.id = :orderId
         order by o.createdAt asc
     """)
-    OrderEntity findOrderById(@Param("0rder.id") int orderId);
+    OrderEntity findOrderById(@Param("orderId") int orderId);
 
     @Modifying(clearAutomatically = true)
     @Query("UPDATE OrderEntity o SET o.totalPrice = :newTotalPrice WHERE o.id = :id")
