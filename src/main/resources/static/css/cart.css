@@ -14,14 +14,17 @@
     flex-flow: column nowrap;
 
     th, td {
-        border: 1px solid var(--grey);
-        padding: 0rem;
+        border: none;
+        padding: 0;
         margin: 0.1rem;
         text-align: left;
-
     }
 
-    th {
+    tr {
+        border-bottom: 0.1rem solid var(--gray);
+    }
+
+    thead {
         background-color: var(--olive);
         color: var(--black);
     }
@@ -29,6 +32,8 @@
     td {
         background-color: var(--white);
         color: var(--black);
+
+        margin: 1rem;
 
         form {
             text-align: center;
@@ -45,41 +50,47 @@
 
     .column1 {
         width: 42rem;
+        margin: 1rem
     }
 
-    .column2, column3 {
+    .column2, .column3 {
         width: 6rem;
+        margin: 1rem;
+    }
+
+    td.column2 {
         display: flex;
         flex-direction: row;
+        align-items: center;
+        justify-content: space-around;
+
+        .quantity-data {
+            margin: 0.5rem;
+        }
+
+        .update-data {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            :hover {
+                font-size: 1.25rem;
+            }
+        }
     }
 
-    .delete {
-        background-color: var(--black);
-        color: var(--white);
+    .column3 .delete {
+        background-color: var(--olive);
+        color: var(--black);
 
         margin: 1rem;
         padding: 1rem;
 
+        border: 0.125rem solid var(--gray);
+
         :hover {
             background-color: var(--white);
             color: var(--black);
-        }
-    }
-
-    .update {
-        color: var(--grey);
-
-        :hover {
-            font-size: 110%;
-        }
-    }
-
-    .update-data {
-        display: flex;
-        flex-direction: column;
-
-        :hover {
-            font-size: calc(initial + 0.125rem);
         }
     }
 }

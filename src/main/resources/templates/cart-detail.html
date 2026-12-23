@@ -13,9 +13,11 @@
     <section class="cart-items">
         <table>
             <thead>
-                <th class="column1">Product</th>
-                <th class="column2">Quantity</th>
-                <th class="column3">Delete</th>
+                <tr>
+                    <th class="column1">Product</th>
+                    <th class="column2">Quantity</th>
+                    <th class="column3">Delete</th>
+                </tr>
             </thead>
             <tbody th:each="item : ${items}">
                 <tr>
@@ -23,17 +25,17 @@
                     <td class="column2">
                         <div class="quantity-data" th:text="${item.quantity}"></div>
                         <div class="update-data">
-                            <form class="increace" th:method="POST" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity + 1})}">
+                            <form class="increase" th:method="GET" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity + 1})}">
                                 <input th:type="submit" class="update" value="+" />
                             </form>
-                            <form class="increace" th:method="POST" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity - 1})}">
+                            <form class="decrease" th:method="GET" th:action="@{/cart/updateQuantity/{ref}/{newQuantity}(ref=${item.product.ref}, newQuantity=${item.quantity - 1})}">
                                 <input th:type="submit" class="update" value="-" />
                             </form>
                         </div>
                     </td>
                     <td class="column3">
-                        <form th:method="DELETE" th:action="@{/cart/delete/${item.product.ref}}">
-                            <button type="submit" class="delete" th:value="${item.product.ref}">Delete</button>
+                        <form th:method="GET" th:action="@{/cart/delete/${item.product.ref}}">
+                            <input th:type="submit" class="delete" value="🚮" />
                         </form>
                     </td>
                 </tr>
@@ -41,7 +43,7 @@
         </table>
 
         <p>
-            Your cart has a value of <span th:value="${total}"></span>
+            Your cart has a value of <span th:value="${total}"></span>.
         </p>
 
         <a th:href="@{/order/confirm}" class="checkout">Checkout</a>

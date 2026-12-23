@@ -35,7 +35,7 @@ public class CartController {
                 .map(i -> i.getUnitPrice().multiply(BigDecimal.valueOf(i.getQuantity())))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         model.addAttribute("items", items);
-        model.addAttribute("total", total);
+        model.addAttribute("total", total.floatValue());
         return "cart-detail";
     }
 
@@ -51,21 +51,23 @@ public class CartController {
         return ResponseEntity.ok(Map.of("count", count(cart)));
     }
 
-    @PostMapping("/updateQuantity/{productId}/{newQuantity}")
+    @GetMapping("/updateQuantity/{productId}/{newQuantity}")
     public String update(@PathVariable String productId, @PathVariable int newQuantity,
                                                        @CookieValue(name = "cart", required = false) String cookie, HttpServletResponse response) {
-        if (newQuantity < 1 || newQuantity > MAX_QTY) return "redirect:/cart";
+        if (newQuantity < 1) return String.format("redirect:/cart/delete/%s", productId);
+        if (newQuantity > MAX_QTY) return "redirect:/cart";
         Map<String, Integer> cart = cartCookieService.read(cookie);
-        if (!cart.containsKey(productId)) return "redirect:/cart";
+        if (!cart.containsKey(productId)) return "rediret:/cart";
         cart.put(productId, newQuantity);
         cartCookieService.write(response, cart);
         return "redirect:/cart";
     }
 
-    @PostMapping("/delete/{productId}")
+    @GetMapping("/delete/{productId}")
     public String delete(@PathVariable String productId,
-                                                       @CookieValue(name = "cart", required = false) String cookie, HttpServletResponse response) {
+                       @CookieValue(name = "cart", required = false) String cookie, HttpServletResponse response) {
         Map<String, Integer> cart = cartCookieService.read(cookie);
+        if (!cart.containsKey(productId)) return "redirect:/cart";
         cart.remove(productId);
         cartCookieService.write(response, cart);
         return "redirect:/cart";
