@@ -1,0 +1,18 @@
+.cart-items table {
+    background-color: var(--white);
+    color: var(--black);
+
+    .delete {
+        background-color: var(--black);
+        color: var(--white);
+    }
+
+    .update {
+        color: var(--grey);
+    }
+
+    .update-data {
+        display: flex;
+        flex-direction: column;
+    }
+}

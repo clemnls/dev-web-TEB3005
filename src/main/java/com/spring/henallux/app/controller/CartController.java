@@ -36,7 +36,7 @@ public class CartController {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
         model.addAttribute("items", items);
         model.addAttribute("total", total);
-        return "integrated:cart"; // your Thymeleaf/JSP view name
+        return "cart-detail"; // your Thymeleaf/JSP view name
     }
 
     @PostMapping("/add/{productId}/{quantity}")
