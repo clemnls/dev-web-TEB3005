@@ -12,4 +12,5 @@ public interface AccessoryDataAccess {
     List<Accessory> findTop3ByType(String type);
     List<Accessory> findAllByType(String type);
     List<Accessory> search(String type, BigDecimal maxPrice, String search);
+    void create(Accessory accessory);
 }
