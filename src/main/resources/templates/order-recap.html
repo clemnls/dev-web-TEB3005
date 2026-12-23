@@ -2,39 +2,47 @@
 <html lang="en"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{layout/layout}"
->
+      layout:decorate="~{layout/layout}">
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/cart.css}">
     <title>Order</title>
 </head>
 <body>
 
 <main layout:fragment="main-content">
 
-    <div th:each="bikeItem : ${bikesList}">
-        <img th:src="@{'/images/content/models/' + ${bikeItem.product.modelRef.ref} + '.png'}"
-             th:alt="${bikeItem.product.modelRef.name}">
-        <h3 th:text="${bikeItem.product.modelRef.type} + ' - ' + ${bikeItem.product.modelRef.brand}"></h3>
-        <p class="price" th:text="${bikeItem.getSubtotal + ' €'}"></p>
-        <p class="quantity" th:text="${bikeItem.quantity}"></p>
-    </div>
+    <p th:if="${#lists.isEmpty(bikesList) and #lists.isEmpty(accessoriesList)}" th:text="#{cart.empty}">
+        Votre panier est vide.
+        <a th:href="@{/catalog}" th:text="#{catalog.back}"></a>
+    </p>
 
-    <div th:each="accessoryItem : ${accessoriesList}">
-        <img th:src="@{'/images/content/accessories/' + ${accessoryItem.product.ref} + '.png'}"
-             th:alt="${accessoryItem.product.name}">
-        <h3 th:text="${accessoryItem.product.brand} + ' - ' + ${accessoryItem.product.name}"></h3>
-        <p class="price" th:text="${accessoryItem.getSubtotal + ' €'}"></p>
-        <p class="quantity" th:text="${accessoryItem.quantity}"></p>
-    </div>
+    <section th:if="${!#lists.isEmpty(bikesList) or !#lists.isEmpty(accessoriesList)}">
 
-    <form th:action="@{/cart}" method="get">
-        <button type="submit">Decline</button>
-    </form>
+        <div th:each="bikeItem : ${bikesList}">
+            <img th:src="@{'/images/content/models/' + ${bikeItem.product.modelRef.ref} + '.png'}"
+                 th:alt="${bikeItem.product.modelRef.name}">
+            <h3 th:text="${bikeItem.product.modelRef.type} + ' - ' + ${bikeItem.product.modelRef.brand}"></h3>
+            <p class="price" th:text="${bikeItem.getSubtotal + ' €'}"></p>
+            <p class="quantity" th:text="${bikeItem.quantity}"></p>
+        </div>
 
-    <form th:action="@{/order}" method="post">
-        <button type="submit">Confirm</button>
-    </form>
+        <div th:each="accessoryItem : ${accessoriesList}">
+            <img th:src="@{'/images/content/accessories/' + ${accessoryItem.product.ref} + '.png'}"
+                 th:alt="${accessoryItem.product.name}">
+            <h3 th:text="${accessoryItem.product.brand} + ' - ' + ${accessoryItem.product.name}"></h3>
+            <p class="price" th:text="${accessoryItem.getSubtotal + ' €'}"></p>
+            <p class="quantity" th:text="${accessoryItem.quantity}"></p>
+        </div>
+
+        <form th:action="@{/cart}" method="get">
+            <button type="submit">Decline</button>
+        </form>
+
+        <form th:action="@{/order/post}" method="post">
+            <button type="submit">Confirm</button>
+        </form>
+    </section>
 </main>
 
 </body>

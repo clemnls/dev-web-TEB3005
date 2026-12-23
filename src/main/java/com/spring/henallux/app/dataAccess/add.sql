@@ -297,3 +297,14 @@ VALUES ('DIVERGE-E5', 'FRAME-001', 1),
        ('RIVERSIDE-500', 'HANDLE-001', 1),
        ('RIVERSIDE-500', 'SADDLE-001', 1),
        ('RIVERSIDE-500', 'PEDAL-001', 2);
+
+
+INSERT INTO Locality (postalCode, name, country)
+VALUES ('5000', 'Namur', 'Belgique');
+
+INSERT INTO Client (email, password, firstname, lastname, phone, addressId)
+VALUES ('test.client@example.com','$argon2id$v=19$m=16384,t=2,p=1$vg+Ncqq9UEb3X4rXeRbdGQ$+dTEG1h6BI6/et69zFQoaAs8sP+PBR7lhACtSVHgk0Q','Test','Client','+32000000000', 1);
+
+INSERT INTO Orders (totalPrice, clientEmail)
+VALUES (112, 'test.client@example.com')
+RETURNING id;

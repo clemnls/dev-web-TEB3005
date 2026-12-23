@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+
+<head>
+    <title>405 - Method not allowed</title>
+    <link rel="stylesheet" th:href="@{/css/errorPage.css}">
+</head>
+
+<body>
+<main layout:fragment="main-content">
+
+    <div class="error-page">
+
+        <div class="error-content">
+
+            <h1 class="error-code">405</h1>
+
+            <h2>Oops! Wrong way!</h2>
+
+            <p>
+                This action isn't allowed for this address.
+                Return to the shop and try another action.
+            </p>
+
+            <a th:href="@{/catalog}" class="error-button">
+                Back to the shop →
+            </a>
+
+            <p class="error-footer">
+                Keep riding. Never stop exploring.
+            </p>
+        </div>
+</main>
+</body>
+</html>

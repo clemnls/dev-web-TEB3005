@@ -8,39 +8,38 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="#{payment.return.title}">Payment return</title>
+    <link rel="stylesheet" th:href="@{/css/payment.css}">
 </head>
 
 <body>
-<main layout:fragment="main-content">
-    <section th:if="${paymentError}">
+<main layout:fragment="main-content" class="payment-container">
+
+    <section th:if="${paymentError}" class="payment-card">
         <h1 th:text="#{payment.return.error.title}">Payment not confirmed</h1>
 
-        <p th:text="#{payment.return.error.message}">
-            Your order has been saved, but the payment could not be confirmed.
-        </p>
+        <p th:text="#{payment.return.error.message}"></p>
 
         <p>
-            <span th:text="#{payment.return.orderNumber}">Order number</span>:
-            <strong th:text="${order.id}">1</strong>
+            <span th:text="#{payment.return.orderNumber}"></span>:
+            <strong th:text="${order.id}"></strong>
         </p>
 
-        <a th:href="@{/order/{id}/payment(id=${order.id})}"
+        <a class="payment-button"
+           th:href="@{/order/{id}/payment(id=${order.id})}"
            th:text="#{payment.return.retry}">
             Try payment again
         </a>
     </section>
 
-    <section th:unless="${paymentError}">
+    <section th:unless="${paymentError}" class="payment-card">
         <h1 th:text="#{payment.return.success.title}">Order saved</h1>
 
         <p>
-            <span th:text="#{payment.return.orderNumber}">Order number</span>:
-            <strong th:text="${order.id}">1</strong>
+            <span th:text="#{payment.return.orderNumber}"></span>:
+            <strong th:text="${order.id}"></strong>
         </p>
 
-        <p th:text="#{payment.return.pending.message}">
-            Your order has been saved. Payment confirmation is pending.
-        </p>
+        <p th:text="#{payment.return.pending.message}"></p>
     </section>
 
     <p>

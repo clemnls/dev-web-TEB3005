@@ -43,7 +43,7 @@ public interface BikeRepository extends JpaRepository<BikeEntity, BikeId> {
 
     @Modifying
     @Query("""
-        UPDATE BikeEntity b SET b.order = :orderId WHERE b.id = :bikeId
-    """)
-    void updateOrder(@Param("bikeId") String bikeId, @Param("orderId") int orderId);
+    UPDATE BikeEntity b SET b.order.id = :orderId WHERE b.id = :bikeId
+""")
+    void updateOrder(@Param("bikeId") BikeId bikeId, @Param("orderId") int orderId);
 }

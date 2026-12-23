@@ -8,44 +8,58 @@
 <head>
     <meta charset="UTF-8">
     <title th:text="#{payment.title}">Order payment</title>
+    <link rel="stylesheet" th:href="@{/css/payment.css}">
 </head>
 
 <body>
-<main layout:fragment="main-content">
-    <h1 th:text="#{payment.title}">Order payment</h1>
+<main layout:fragment="main-content" class="payment-container">
 
-    <p>
-        <span th:text="#{payment.orderNumber}">Order No.</span>
-        <span th:text="${order.id}">1</span>
-    </p>
+    <section class="payment-card">
 
-    <p>
-        <span th:text="#{payment.total}">Total</span>:
-        <span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 2)}">0.00</span>
-        €
-    </p>
+        <h1 th:text="#{payment.title}">Order payment</h1>
 
-    <form method="post" action="https://www.sandbox.paypal.com/cgi-bin/webscr">
-        <input type="hidden" name="cmd" value="_xclick">
-        <input type="hidden" name="business" th:value="${sellerEmail}">
-        <input type="hidden" name="item_name" th:value="${'Order ' + order.id}">
-        <input type="hidden" name="amount" th:value="${paypalAmount}">
-        <input type="hidden" name="currency_code" value="EUR">
-        <input type="hidden" name="custom" th:value="${order.id}">
+        <div class="payment-info">
+            <p>
+                <span th:text="#{payment.orderNumber}">Order No.</span>
+                <strong th:text="${order.id}">1</strong>
+            </p>
 
-        <input type="hidden" name="return"
-               th:value="${baseUrl + '/order/' + order.id + '/success'}">
-        <input type="hidden" name="cancel_return"
-               th:value="${baseUrl + '/order/' + order.id + '/payment?cancelled=true'}">
+            <p class="payment-total">
+                <span th:text="#{payment.total}">Total</span>
+                <strong>
+                    <span th:text="${#numbers.formatDecimal(order.totalPrice, 1, 2)}">0.00</span>
+                    €
+                </strong>
+            </p>
+        </div>
 
-        <button type="submit" th:text="#{payment.payWithPayPal}">
-            Pay with PayPal
-        </button>
-    </form>
+        <form class="payment-form" method="post"
+              action="https://www.sandbox.paypal.com/cgi-bin/webscr">
 
-    <a th:href="@{/order/confirm}" th:text="#{payment.backToSummary}">
-        Back to order summary
-    </a>
+            <input type="hidden" name="cmd" value="_xclick">
+            <input type="hidden" name="business" th:value="${sellerEmail}">
+            <input type="hidden" name="item_name" th:value="${'Order ' + order.id}">
+            <input type="hidden" name="amount" th:value="${paypalAmount}">
+            <input type="hidden" name="currency_code" value="EUR">
+            <input type="hidden" name="custom" th:value="${order.id}">
+
+            <input type="hidden" name="return"
+                   th:value="${baseUrl + '/order/' + order.id + '/success'}">
+
+            <input type="hidden" name="cancel_return"
+                   th:value="${baseUrl + '/order/' + order.id + '/cancelled'}">
+
+            <button type="submit" th:text="#{payment.payWithPayPal}">
+                Pay with PayPal
+            </button>
+        </form>
+
+        <a class="payment-back" th:href="@{/order/confirm}"
+           th:text="#{payment.backToSummary}">
+            Back to order summary
+        </a>
+
+    </section>
 </main>
 </body>
 </html>

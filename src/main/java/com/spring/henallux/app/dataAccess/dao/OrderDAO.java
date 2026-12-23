@@ -1,14 +1,18 @@
 package com.spring.henallux.app.dataAccess.dao;
 
+import com.spring.henallux.app.dataAccess.entity.BikeEntity;
+import com.spring.henallux.app.dataAccess.entity.BikeId;
 import com.spring.henallux.app.dataAccess.entity.ClientEntity;
 import com.spring.henallux.app.dataAccess.entity.OrderEntity;
 import com.spring.henallux.app.model.*;
 
+import com.spring.henallux.app.dataAccess.repository.ClientRepository;
 import com.spring.henallux.app.dataAccess.repository.OrderRepository;
 import com.spring.henallux.app.dataAccess.util.OrderMapper;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -21,13 +25,15 @@ public class OrderDAO implements OrderDataAccess {
     private final AccessoryDAO accessoryDAO;
     private final OrderRepository orderRepository;
     private final OrderMapper mapper;
+    private final ClientRepository clientRepository;
 
     @Autowired
-    public OrderDAO(OrderRepository orderRepository, OrderMapper mapper,  BikeDAO bikeDAO, AccessoryDAO accessoryDAO) {
+    public OrderDAO(OrderRepository orderRepository, OrderMapper mapper,  BikeDAO bikeDAO, AccessoryDAO accessoryDAO, ClientRepository clientRepository) {
         this.orderRepository = orderRepository;
         this.mapper = mapper;
         this.bikeDAO = bikeDAO;
         this.accessoryDAO = accessoryDAO;
+        this.clientRepository = clientRepository;
     }
 
     /**
@@ -81,19 +87,42 @@ public class OrderDAO implements OrderDataAccess {
      * @param orderLines details of the order. Bike and accessories alike.
      */
     @Override
+    @Transactional
     public Order createOrder(Client user, List<OrderLine> orderLines) {
         BigDecimal totalPrice = BigDecimal.ZERO;
         for (OrderLine line: orderLines) {
-            totalPrice = totalPrice.add(line.getProduct().getPrice());
+            totalPrice = totalPrice.add(
+                    line.getProduct().getPrice().multiply(BigDecimal.valueOf(line.getQuantity()))
+            );
         }
-        ClientEntity clientEntity = new ClientEntity(user);
-        Order newOrder = mapper.entityToOrder(orderRepository.save(new OrderEntity(LocalDate.now(), totalPrice, clientEntity)));
 
-        for  (OrderLine line: orderLines) {
-            if (line.getProduct() instanceof Bike) {
-                bikeDAO.create((Bike) line.getProduct());
-            } else if (line.getProduct() instanceof Accessory) {
-                accessoryDAO.create((Accessory) line.getProduct());
+        ClientEntity clientEntity = clientRepository.findById(user.getEmail())
+                .orElseThrow(() -> new IllegalStateException("Client introuvable"));
+
+        Order newOrder = mapper.entityToOrder(
+                orderRepository.save(
+                        new OrderEntity(LocalDate.now(), totalPrice, clientEntity)
+                )
+        );
+
+        for (OrderLine line : orderLines) {
+            if (line.getProduct() instanceof Bike bike) {
+
+                BikeId bikeId = new BikeId(
+                        bike.getRef(),
+                        bike.getModelRef().getRef()
+                );
+
+                BikeEntity bikeEntity = bikeDAO.findEntityById(bikeId);
+
+                if (bikeEntity == null) {
+                    throw new IllegalStateException("Vélo introuvable : " + bike.getRef());
+                }
+
+                bikeDAO.addToOrder(bike, newOrder.getId());
+
+            } else if (line.getProduct() instanceof Accessory accessory) {
+                accessoryDAO.create(accessory);
             }
         }
 

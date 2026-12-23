@@ -6,6 +6,7 @@ import com.spring.henallux.app.service.CartCookieService;
 import com.spring.henallux.app.service.ClientService;
 import com.spring.henallux.app.service.InvoiceService;
 import com.spring.henallux.app.service.OrderService;
+import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
@@ -17,12 +18,12 @@ import org.springframework.web.server.ResponseStatusException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Objects;
 
 @Controller
 @RequestMapping("/order")
 public class OrderController {
-
     private ArrayList<CartItem> bikes;
     private ArrayList<CartItem> accessories;
     private CartCookieService cartCookieService;
@@ -65,23 +66,36 @@ public class OrderController {
         return "order-recap";
     }
 
-    @PostMapping
-    public String saveOrder(Client user, Model model){
+    @PostMapping("/post")
+    public String saveOrder(
+            @CookieValue(name = "cart", required = false) String cookie,
+            Authentication authentication) {
+
+        if (authentication == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED);
+        }
+
+        Client user = clientService.findByEmail(authentication.getName());
+
+        if (user == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
         ArrayList<OrderLine> orderLines = new ArrayList<>();
 
-        if(!bikes.isEmpty()){
-            for(CartItem bike : bikes){
-                orderLines.add(new OrderLine(bike.getProduct(), bike.getQuantity(), bike.getUnitPrice()));
-            }
+        for (CartItem item : cartCookieService.toItems(cartCookieService.read(cookie))) {
+            orderLines.add(new OrderLine(
+                    item.getProduct(),
+                    item.getQuantity(),
+                    item.getUnitPrice()
+            ));
         }
-        if(!accessories.isEmpty()){
-            for(CartItem accessory : accessories){
-                orderLines.add(new OrderLine(accessory.getProduct(), accessory.getQuantity(), accessory.getUnitPrice()));
-            }
+
+        if (orderLines.isEmpty()) {
+            return "redirect:/cart";
         }
 
         Order newOrder = orderDAO.createOrder(user, orderLines);
-        model.addAttribute("Order", newOrder);
         return "redirect:/order/" + newOrder.getId() + "/payment";
     }
 
@@ -117,7 +131,7 @@ public class OrderController {
     }
 
     @GetMapping("/{id}/success")
-    public String paymentSuccess(@PathVariable int id, Model model) {
+    public String paymentSuccess(@PathVariable int id, Model model, HttpServletResponse response) {
 
         Order order = orderService.getOrderById(id);
 
@@ -126,6 +140,7 @@ public class OrderController {
         }
 
         invoiceService.createInvoice(order);
+        cartCookieService.write(response, new HashMap<>());
 
         model.addAttribute("order", order);
         model.addAttribute("paymentError", false);

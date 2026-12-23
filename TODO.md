@@ -13,10 +13,10 @@
 
 | Méthode | Route          | Rôle                              | Avancement |
 |---------|----------------|-----------------------------------|------------|
-| GET     | `/cart`        | Contenu du panier + total         | 🔄         | 
-| POST    | `/cart/add`    | Ajouter un produit au panier      | 🔄         | ️
-| POST    | `/cart/update` | Modifier la quantité d'un article | 🔄️         |
-| POST    | `/cart/remove` | Supprimer un article              | 🔄️         |
+| GET     | `/cart`        | Contenu du panier + total         | ✅         | 
+| POST    | `/cart/add`    | Ajouter un produit au panier      | ✅         | ️
+| POST    | `/cart/update` | Modifier la quantité d'un article | ✅         |
+| POST    | `/cart/remove` | Supprimer un article              | ✅         |
 
 ## Authentification et compte
 
@@ -26,14 +26,14 @@
 | POST    | `/logout`   | Déconnexion                          | ✅         |
 | GET     | `/register` | Formulaire d'inscription             | ✅         |
 | POST    | `/register` | Validation d'inscription             | ✅         |
-| GET     | `/account`  | Voir/modifier son compte             |            |
-| POST    | `/account`  | Enregistrer les modifications compte |            |
+| GET     | `/account`  | Voir/modifier son compte             | ✅         |
+| POST    | `/account`  | Enregistrer les modifications compte | ✅         |
 
 ## Commande et paiement
 
 | Méthode | Route                 | Rôle                                                | Avancement |
 |---------|-----------------------|-----------------------------------------------------|------------|
-| GET     | `/order/confirm`      | Page de récapitulatif avant confirmation            |            |
+| GET     | `/order/confirm`      | Page de récapitulatif avant confirmation            | ✅         |
 | POST    | `/order`              | Enregistre la commande en base (**avant** paiement) |            |
 | GET     | `/order/{id}/payment` | Choix/lancement du paiement                         |            |
 | POST    | `/order/{id}/pay`     | Paiement PayPal                                     |            |

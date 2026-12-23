@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+  <title>500 - Server error</title>
+  <link rel="stylesheet" th:href="@{/css/errorPage.css}">
+</head>
+
+<body>
+<main layout:fragment="main-content">
+
+  <div class="error-page">
+
+    <div class="error-content">
+
+      <h1 class="error-code">500</h1>
+
+      <h2>Oops! Something went wrong!</h2>
+
+      <p>
+        Looks like our bike needs a quick repair.
+        Something went wrong on our side.
+        Please try again later.
+      </p>
+
+      <a th:href="@{/catalog}" class="error-button">
+        Back to the shop →
+      </a>
+
+      <p class="error-footer">
+        Don't worry. We'll fix the flat.
+      </p>
+
+    </div>
+
+  </div>
+
+</main>
+</body>
+</html>
