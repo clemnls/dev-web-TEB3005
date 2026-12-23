@@ -13,7 +13,7 @@
 <main layout:fragment="main-content">
 
     <div th:each="bikeItem : ${bikesList}">
-        <img th:src="@{'/images/content/models/' + ${bike.modelRef.ref} + '.png'}"
+        <img th:src="@{'/images/content/models/' + ${bikeItem.product.modelRef.ref} + '.png'}"
              th:alt="${bikeItem.product.modelRef.name}">
         <h3 th:text="${bikeItem.product.modelRef.type} + ' - ' + ${bikeItem.product.modelRef.brand}"></h3>
         <p class="price" th:text="${bikeItem.getSubtotal + ' €'}"></p>
@@ -28,9 +28,12 @@
         <p class="quantity" th:text="${accessoryItem.quantity}"></p>
     </div>
 
-    <button th:href="@{/cart}">Decline</button>
-    <form>
-        <button>Confirm</button>
+    <form th:action="@{/cart}" method="get">
+        <button type="submit">Decline</button>
+    </form>
+
+    <form th:action="@{/order}" method="post">
+        <button type="submit">Confirm</button>
     </form>
 </main>
 
