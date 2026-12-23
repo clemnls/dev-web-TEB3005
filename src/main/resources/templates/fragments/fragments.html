@@ -130,12 +130,6 @@
         My profile
     </a>
 
-    <a th:href="@{/account/orders}"
-       th:classappend="${currentPage == 'orders'} ? 'active' : ''"
-       th:text="#{account.menu.orders}">
-        My orders
-    </a>
-
     <a th:href="@{/account/password}"
        th:classappend="${currentPage == 'password'} ? 'active' : ''"
        th:text="#{account.menu.security}">
